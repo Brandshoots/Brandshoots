@@ -12,6 +12,7 @@ import {
   CMSLeadership,
   CMSAnnouncement,
   CMSContactPage,
+  CMSMetricsSection,
 } from '../../types/cms';
 import { CLIENT_PROJECTS } from '../../data/clientsData';
 import {
@@ -24,6 +25,7 @@ import {
   INITIAL_SITE_SETTINGS,
   INITIAL_ANNOUNCEMENTS,
   INITIAL_CONTACT_PAGE,
+  INITIAL_METRICS,
 } from './seedData';
 
 // Static content is used only while the first live snapshot is pending or when the listener fails.
@@ -273,6 +275,16 @@ export function useCMSContent() {
     } catch {}
     return INITIAL_CONTACT_PAGE;
   });
+  const [metrics, setMetrics] = useState<CMSMetricsSection>(() => {
+    try {
+      const cached = localStorage.getItem('brandshoots_metrics');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && typeof parsed === 'object') return { ...INITIAL_METRICS, ...parsed };
+      }
+    } catch {}
+    return INITIAL_METRICS;
+  });
   const [isLive, setIsLive] = useState<boolean>(false);
   const [heroReelsLoading, setHeroReelsLoading] = useState<boolean>(true);
   const [heroReelsError, setHeroReelsError] = useState<string | null>(null);
@@ -289,6 +301,7 @@ export function useCMSContent() {
       setSettings(INITIAL_SITE_SETTINGS);
       setAnnouncements(fallbackAnnouncements);
       setContact(INITIAL_CONTACT_PAGE);
+      setMetrics(INITIAL_METRICS);
       setIsLive(false);
       setHeroReelsLoading(false);
       setHeroReelsError(errorMessage || null);
@@ -374,6 +387,26 @@ export function useCMSContent() {
             siteVisitPrice: sanitizeSiteVisitPrice(rawContact.siteVisitPrice),
           };
           setContact(liveContact);
+
+          const rawMetrics = data.metrics && typeof data.metrics === 'object'
+            ? data.metrics as CMSMetricsSection
+            : INITIAL_METRICS;
+          const rawItems = (rawMetrics as any).items;
+          const metricItems = Array.isArray(rawItems)
+            ? rawItems.filter(Boolean)
+            : rawItems && typeof rawItems === 'object'
+            ? Object.values(rawItems)
+            : INITIAL_METRICS.items;
+          const liveMetrics: CMSMetricsSection = {
+            titlePrefix: rawMetrics.titlePrefix ?? INITIAL_METRICS.titlePrefix,
+            titleHighlight: rawMetrics.titleHighlight ?? INITIAL_METRICS.titleHighlight,
+            titleSuffix: rawMetrics.titleSuffix ?? INITIAL_METRICS.titleSuffix,
+            description: rawMetrics.description ?? INITIAL_METRICS.description,
+            items: metricItems.sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)),
+            updatedAt: rawMetrics.updatedAt ?? Date.now(),
+          };
+          setMetrics(liveMetrics);
+
           try {
             localStorage.setItem('brandshoots_projects', JSON.stringify(liveProjects));
             localStorage.setItem('brandshoots_clients', JSON.stringify(liveClients));
@@ -385,6 +418,7 @@ export function useCMSContent() {
             localStorage.setItem('brandshoots_leadership', JSON.stringify(liveLeadership));
             localStorage.setItem('brandshoots_contact', JSON.stringify(liveContact));
             localStorage.setItem('brandshoots_site_settings', JSON.stringify(liveSettings));
+            localStorage.setItem('brandshoots_metrics', JSON.stringify(liveMetrics));
           } catch {}
 
           setIsLive(true);
@@ -452,8 +486,25 @@ export function useCMSContent() {
         }
       };
 
+      const handleLocalMetricsUpdate = (event: Event) => {
+        const detail = (event as CustomEvent<CMSMetricsSection>).detail;
+        if (detail && typeof detail === 'object') {
+          setMetrics(detail);
+        }
+      };
+
       // Storage events mirror confirmed updates from another tab, including deliberate empty arrays.
       const handleStorageUpdate = (event: StorageEvent) => {
+        if (event.key === 'brandshoots_metrics') {
+          if (event.newValue === null) {
+            setMetrics(INITIAL_METRICS);
+          } else {
+            try {
+              const parsed = JSON.parse(event.newValue);
+              if (parsed && typeof parsed === 'object') setMetrics(parsed);
+            } catch {}
+          }
+        }
         if (event.key === 'brandshoots_site_settings') {
           if (event.newValue === null) {
             setSettings(INITIAL_SITE_SETTINGS);
@@ -562,6 +613,7 @@ export function useCMSContent() {
       window.addEventListener('brandshoots_projects_updated', handleLocalProjectsUpdate);
       window.addEventListener('brandshoots_contact_updated', handleLocalContactUpdate);
       window.addEventListener('brandshoots_site_settings_updated', handleLocalSettingsUpdate);
+      window.addEventListener('brandshoots_metrics_updated', handleLocalMetricsUpdate);
       window.addEventListener('storage', handleStorageUpdate);
 
       return () => {
@@ -575,6 +627,7 @@ export function useCMSContent() {
         window.removeEventListener('brandshoots_projects_updated', handleLocalProjectsUpdate);
         window.removeEventListener('brandshoots_contact_updated', handleLocalContactUpdate);
         window.removeEventListener('brandshoots_site_settings_updated', handleLocalSettingsUpdate);
+        window.removeEventListener('brandshoots_metrics_updated', handleLocalMetricsUpdate);
         window.removeEventListener('storage', handleStorageUpdate);
       };
     } catch (error) {
@@ -596,6 +649,7 @@ export function useCMSContent() {
     settings,
     announcements,
     contact,
+    metrics,
     isLive,
   };
 }

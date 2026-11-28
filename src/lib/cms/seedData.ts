@@ -1,4 +1,4 @@
-import { CMSProject, CMSClientLogo, CMSHero, CMSHeroReel, CMSService, CMSTestimonial, CMSLeadership, CMSSiteSettings, CMSAnnouncement, CMSContactPage, CMSResult } from '../../types/cms';
+import { CMSProject, CMSClientLogo, CMSHero, CMSHeroReel, CMSService, CMSTestimonial, CMSLeadership, CMSSiteSettings, CMSAnnouncement, CMSContactPage, CMSResult, CMSMetricsSection } from '../../types/cms';
 import { CLIENT_PROJECTS, ALL_CLIENT_LOGOS } from '../../data/clientsData';
 import { HERO_REEL_VIDEOS } from '../../config/heroReels';
 
@@ -367,3 +367,54 @@ export const INITIAL_RESULTS: CMSResult[] = [
     publishedAt: 1730000000000,
   },
 ];
+
+export const INITIAL_METRICS: CMSMetricsSection = {
+  titlePrefix: 'DATA &',
+  titleHighlight: 'SCALE',
+  titleSuffix: 'THAT MATTERS.',
+  description:
+    'From high-stakes commercial films to algorithmic viral retention systems, our productions translate directly into measurable audience growth and ROI.',
+  items: [
+    {
+      id: 'meta-ads',
+      value: 20,
+      suffix: 'L+',
+      label: 'Meta Ads',
+      sublabel: 'Ad Spend & Scale',
+      order: 0,
+      visible: true,
+      updatedAt: Date.now(),
+    },
+    {
+      id: 'brands-experience',
+      value: 30,
+      suffix: '+',
+      label: 'Brands Experience',
+      sublabel: 'Industry Leaders Scaled',
+      order: 1,
+      visible: true,
+      updatedAt: Date.now(),
+    },
+    {
+      id: 'views',
+      value: 100,
+      suffix: 'M+',
+      label: 'Organic Views',
+      sublabel: 'High-Retention Reach',
+      order: 2,
+      visible: true,
+      updatedAt: Date.now(),
+    },
+    {
+      id: 'followers',
+      value: 500,
+      suffix: 'K+',
+      label: 'Followers',
+      sublabel: 'Audience Community Built',
+      order: 3,
+      visible: true,
+      updatedAt: Date.now(),
+    },
+  ],
+  updatedAt: Date.now(),
+};

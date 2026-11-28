@@ -26,6 +26,7 @@ import {
 import { Link } from 'react-router-dom';
 import { HeroSectionCMS } from './HeroSectionCMS';
 import { HeroReelsCMS } from './HeroReelsCMS';
+import { MetricsCMS } from './MetricsCMS';
 import { WhatWeDoCMS } from './WhatWeDoCMS';
 import { AnnouncementsCMS } from './AnnouncementsCMS';
 import { ClienteleCMS } from './ClienteleCMS';
@@ -42,7 +43,14 @@ interface AdminDashboardProps {
 }
 
 type MainSection = 'home' | 'portfolio' | 'results' | 'contact' | 'settings';
-type HomeSubSection = 'hero' | 'hero-reels' | 'whatwedo' | 'announcements' | 'clientele' | 'testimonials';
+type HomeSubSection =
+  | 'hero'
+  | 'hero-reels'
+  | 'metrics'
+  | 'whatwedo'
+  | 'announcements'
+  | 'clientele'
+  | 'testimonials';
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
   // Navigation State
@@ -364,6 +372,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
                   {[
                     { id: 'hero', label: 'Hero Section', icon: Sparkles },
                     { id: 'hero-reels', label: 'Hero Reels Management', icon: Film },
+                    { id: 'metrics', label: 'Metrics (Data & Scale)', icon: BarChart3 },
                     { id: 'whatwedo', label: 'What We Do Section', icon: Briefcase },
                     { id: 'announcements', label: 'Announcements Section', icon: Megaphone },
                     { id: 'clientele', label: 'Clientele Section', icon: Users },
@@ -475,8 +484,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
         {/* 3. MAIN CONTENT WORKSPACE                                         */}
         {/* ================================================================= */}
         <main className="flex-1 p-6 sm:p-8 md:p-10 flex flex-col w-full max-w-[1700px] mx-auto overflow-y-auto">
-          {/* Breadcrumb / Section Header for other sections (Hero, What We Do, Announcements, Clientele, & Testimonials have their own unified header) */}
-          {!(activeMain === 'home' && (activeHomeSub === 'hero' || activeHomeSub === 'hero-reels' || activeHomeSub === 'whatwedo' || activeHomeSub === 'announcements' || activeHomeSub === 'clientele' || activeHomeSub === 'testimonials')) && (
+          {/* Breadcrumb / Section Header for other sections */}
+          {!(activeMain === 'home' && (activeHomeSub === 'hero' || activeHomeSub === 'hero-reels' || activeHomeSub === 'metrics' || activeHomeSub === 'whatwedo' || activeHomeSub === 'announcements' || activeHomeSub === 'clientele' || activeHomeSub === 'testimonials')) && (
             <div className="mb-6">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-white/40 mb-2">
                 <span className="capitalize">{activeMain}</span>
@@ -499,12 +508,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
           )}
 
           {/* =============================================================== */}
-          {/* 1. HOME: HERO, WHAT WE DO, ANNOUNCEMENTS, CLIENTELE, TESTIMONIALS (CMS 1.5) */}
+          {/* 1. HOME: HERO, HERO REELS, METRICS, WHAT WE DO, ANNOUNCEMENTS, CLIENTELE, TESTIMONIALS */}
           {/* =============================================================== */}
           {activeMain === 'home' && activeHomeSub === 'hero' ? (
             <HeroSectionCMS />
           ) : activeMain === 'home' && activeHomeSub === 'hero-reels' ? (
             <HeroReelsCMS />
+          ) : activeMain === 'home' && activeHomeSub === 'metrics' ? (
+            <MetricsCMS />
           ) : activeMain === 'home' && activeHomeSub === 'whatwedo' ? (
             <WhatWeDoCMS />
           ) : activeMain === 'home' && activeHomeSub === 'announcements' ? (

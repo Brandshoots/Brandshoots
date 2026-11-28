@@ -13,6 +13,8 @@ import {
   CMSAnnouncement,
   CMSContactPage,
   CMSResult,
+  CMSMetricItem,
+  CMSMetricsSection,
 } from '../../types/cms';
 import {
   INITIAL_PROJECTS,
@@ -26,6 +28,7 @@ import {
   INITIAL_ANNOUNCEMENTS,
   INITIAL_CONTACT_PAGE,
   INITIAL_RESULTS,
+  INITIAL_METRICS,
 } from './seedData';
 import { parseResultVideoUrl } from '../results/video';
 
@@ -144,6 +147,7 @@ export async function seedDatabase(forceOverwrite = false): Promise<{ success: b
       siteSettings: INITIAL_SITE_SETTINGS,
       announcements: INITIAL_ANNOUNCEMENTS,
       contact: INITIAL_CONTACT_PAGE,
+      metrics: INITIAL_METRICS,
     };
 
     // Seed only the known default branches. Never replace the complete `published`
@@ -608,6 +612,87 @@ export async function resetTestimonialsToDefaults(): Promise<CMSTestimonial[]> {
   const initialList = Object.values(INITIAL_TESTIMONIALS).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
   await saveAllTestimonials(initialList);
   return initialList;
+}
+
+// ----------------------------------------------------
+// METRICS SECTION CRUD (HOMEPAGE DATA & SCALE)
+// ----------------------------------------------------
+export async function fetchPublishedMetrics(): Promise<CMSMetricsSection> {
+  try {
+    const snapshot = await get(ref(firebaseDb, 'published/metrics'));
+    if (snapshot.exists()) {
+      const data = snapshot.val() as CMSMetricsSection;
+      if (data && typeof data === 'object') {
+        const rawItems = data.items;
+        const itemsList: CMSMetricItem[] = Array.isArray(rawItems)
+          ? rawItems.filter(Boolean)
+          : rawItems && typeof rawItems === 'object'
+          ? Object.values(rawItems)
+          : [];
+        const normalized: CMSMetricsSection = {
+          titlePrefix: data.titlePrefix ?? INITIAL_METRICS.titlePrefix,
+          titleHighlight: data.titleHighlight ?? INITIAL_METRICS.titleHighlight,
+          titleSuffix: data.titleSuffix ?? INITIAL_METRICS.titleSuffix,
+          description: data.description ?? INITIAL_METRICS.description,
+          items:
+            itemsList.length > 0
+              ? itemsList.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+              : INITIAL_METRICS.items,
+          updatedAt: data.updatedAt ?? Date.now(),
+        };
+        cacheLocally('brandshoots_metrics', normalized);
+        return normalized;
+      }
+    }
+  } catch (err) {
+    console.warn('Firebase RTDB read note for metrics:', err);
+  }
+
+  try {
+    const cached = localStorage.getItem('brandshoots_metrics');
+    if (cached) {
+      const parsed = JSON.parse(cached) as CMSMetricsSection;
+      if (parsed && typeof parsed === 'object') {
+        const items = Array.isArray(parsed.items) ? parsed.items : [];
+        return {
+          ...INITIAL_METRICS,
+          ...parsed,
+          items:
+            items.length > 0
+              ? items.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+              : INITIAL_METRICS.items,
+        };
+      }
+    }
+  } catch {}
+
+  return INITIAL_METRICS;
+}
+
+export async function saveMetrics(metrics: CMSMetricsSection): Promise<void> {
+  const normalizedItems = (metrics.items || []).map((item, idx) => ({
+    ...item,
+    order: idx,
+    visible: item.visible !== false,
+    updatedAt: Date.now(),
+  }));
+
+  const payload: CMSMetricsSection = {
+    titlePrefix: metrics.titlePrefix || 'DATA &',
+    titleHighlight: metrics.titleHighlight || 'SCALE',
+    titleSuffix: metrics.titleSuffix || 'THAT MATTERS.',
+    description: metrics.description ?? '',
+    items: normalizedItems,
+    updatedAt: Date.now(),
+  };
+
+  await set(ref(firebaseDb, 'published/metrics'), payload);
+  cacheAndDispatch('brandshoots_metrics', 'brandshoots_metrics_updated', payload);
+}
+
+export async function resetMetricsToDefaults(): Promise<CMSMetricsSection> {
+  await saveMetrics(INITIAL_METRICS);
+  return INITIAL_METRICS;
 }
 
 const normalizeEmail = (email?: string): string => {

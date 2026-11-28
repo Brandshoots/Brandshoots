@@ -1,7 +1,7 @@
-import { saveHeroReels, saveAllServices, saveAllAnnouncements, saveAllClients, saveAllTestimonials, saveAllProjects, saveContactPage, replaceAllResults } from './cmsService';
-import { CMSHeroReel, CMSService, CMSAnnouncement, CMSClientLogo, CMSTestimonial, CMSProject, CMSContactPage, CMSResult } from '../../types/cms';
+import { saveHeroReels, saveAllServices, saveAllAnnouncements, saveAllClients, saveAllTestimonials, saveAllProjects, saveContactPage, replaceAllResults, saveMetrics } from './cmsService';
+import { CMSHeroReel, CMSService, CMSAnnouncement, CMSClientLogo, CMSTestimonial, CMSProject, CMSContactPage, CMSResult, CMSMetricsSection } from '../../types/cms';
 
-export type CMSHistoryType = 'heroReels' | 'services' | 'announcements' | 'clients' | 'testimonials' | 'projects' | 'contact' | 'results';
+export type CMSHistoryType = 'heroReels' | 'services' | 'announcements' | 'clients' | 'testimonials' | 'projects' | 'contact' | 'results' | 'metrics';
 
 export interface CMSHistoryEntry {
   id: string;
@@ -170,6 +170,21 @@ export function pushContactUndoAction(description: string, previousState: CMSCon
   triggerNavFlash(description, 'action');
 }
 
+// Push a new undoable action for Metrics Section
+export function pushMetricsUndoAction(description: string, previousState: CMSMetricsSection): void {
+  const stack = getUndoStack();
+  const entry: CMSHistoryEntry = {
+    id: `undo_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+    timestamp: Date.now(),
+    description,
+    type: 'metrics',
+    previousState: JSON.parse(JSON.stringify(previousState)),
+  };
+  stack.push(entry);
+  saveUndoStack(stack);
+  triggerNavFlash(description, 'action');
+}
+
 // Check if undo is available
 export function canUndo(): boolean {
   return getUndoStack().length > 0;
@@ -310,6 +325,17 @@ export async function undoLastAction(): Promise<{
       success: true,
       message: restoreMsg,
       restoredContact: lastEntry.previousState,
+    };
+  }
+
+  if (lastEntry.type === 'metrics' && lastEntry.previousState) {
+    await saveMetrics(lastEntry.previousState);
+    const restoreMsg = `Restored: ${lastEntry.description}`;
+    triggerNavFlash(restoreMsg, 'undo');
+
+    return {
+      success: true,
+      message: restoreMsg,
     };
   }
 

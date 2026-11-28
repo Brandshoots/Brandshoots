@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCMSContent } from '../../lib/cms/useCMSContent';
+import { CMSMetricItem } from '../../types/cms';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,7 +22,7 @@ export const BRAND_METRICS: MetricItem[] = [
 ];
 
 interface MetricCardProps {
-  metric: MetricItem;
+  metric: MetricItem | CMSMetricItem;
   index: number;
   isTriggered: boolean;
   compact?: boolean;
@@ -90,15 +92,21 @@ export const BrandMetricsGrid: React.FC<{
   isTriggered?: boolean;
   compact?: boolean;
   className?: string;
-}> = ({ isTriggered = true, compact = false, className = '' }) => (
-  <div className={`grid w-full grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-x-10 ${className}`}>
-    {BRAND_METRICS.map((metric, index) => (
-      <MetricCard key={metric.id} metric={metric} index={index} isTriggered={isTriggered} compact={compact} />
-    ))}
-  </div>
-);
+  items?: (MetricItem | CMSMetricItem)[];
+}> = ({ isTriggered = true, compact = false, className = '', items }) => {
+  const displayItems = items && items.length > 0 ? items : BRAND_METRICS;
+
+  return (
+    <div className={`grid w-full grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4 lg:gap-x-10 ${className}`}>
+      {displayItems.map((metric, index) => (
+        <MetricCard key={metric.id || index} metric={metric} index={index} isTriggered={isTriggered} compact={compact} />
+      ))}
+    </div>
+  );
+};
 
 export const BrandMetricsSection: React.FC<{ className?: string; id?: string }> = ({ className = '', id = 'metrics' }) => {
+  const { metrics } = useCMSContent();
   const sectionRef = useRef<HTMLElement>(null);
   const [isTriggered, setIsTriggered] = useState(false);
 
@@ -125,18 +133,29 @@ export const BrandMetricsSection: React.FC<{ className?: string; id?: string }> 
     };
   }, []);
 
+  const titlePrefix = metrics?.titlePrefix ?? 'DATA &';
+  const titleHighlight = metrics?.titleHighlight ?? 'SCALE';
+  const titleSuffix = metrics?.titleSuffix ?? 'THAT MATTERS.';
+  const description =
+    metrics?.description ??
+    'From high-stakes commercial films to algorithmic viral retention systems, our productions translate directly into measurable audience growth and ROI.';
+  const items =
+    metrics?.items && metrics.items.length > 0
+      ? metrics.items.filter((item) => item.visible !== false)
+      : BRAND_METRICS;
+
   return (
     <section id={id} ref={sectionRef} aria-label="PROVEN TRACK RECORD" className={`w-full border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32 ${className}`}>
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="mb-14 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-black uppercase leading-[0.92] tracking-[-0.025em]">
-            DATA &amp; <span className="text-[#008CFF]">SCALE</span> THAT MATTERS.
+            {titlePrefix} <span className="text-[#008CFF]">{titleHighlight}</span> {titleSuffix}
           </h2>
           <p className="max-w-xl font-sans font-light text-sm sm:text-base text-white/75 leading-relaxed lg:justify-self-end">
-            From high-stakes commercial films to algorithmic viral retention systems, our productions translate directly into measurable audience growth and ROI.
+            {description}
           </p>
         </div>
-        <BrandMetricsGrid isTriggered={isTriggered} compact={false} />
+        <BrandMetricsGrid isTriggered={isTriggered} compact={false} items={items} />
       </div>
     </section>
   );

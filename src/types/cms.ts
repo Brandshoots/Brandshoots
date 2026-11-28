@@ -203,12 +203,33 @@ export interface CMSContactPage {
   updatedAt?: number;
 }
 
+export interface CMSMetricItem {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+  sublabel: string;
+  order: number;
+  visible: boolean;
+  updatedAt?: number;
+}
+
+export interface CMSMetricsSection {
+  titlePrefix: string;
+  titleHighlight: string;
+  titleSuffix: string;
+  description: string;
+  items: CMSMetricItem[];
+  updatedAt?: number;
+}
+
 export interface CMSDataState {
   projects: CMSProject[];
   clients: CMSClientLogo[];
   hero: CMSHero | null;
   heroReels: CMSHeroReel[];
   services: CMSService[];
+  metrics: CMSMetricsSection | null;
   testimonials: CMSTestimonial[];
   leadership: CMSLeadership | null;
   settings: CMSSiteSettings | null;
