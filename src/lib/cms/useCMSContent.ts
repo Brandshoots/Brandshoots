@@ -13,6 +13,8 @@ import {
   CMSAnnouncement,
   CMSContactPage,
   CMSMetricsSection,
+  CMSAboutPage,
+  CMSAboutReel,
 } from '../../types/cms';
 import { CLIENT_PROJECTS } from '../../data/clientsData';
 import {
@@ -26,6 +28,7 @@ import {
   INITIAL_ANNOUNCEMENTS,
   INITIAL_CONTACT_PAGE,
   INITIAL_METRICS,
+  INITIAL_ABOUT_PAGE,
 } from './seedData';
 
 // Static content is used only while the first live snapshot is pending or when the listener fails.
@@ -285,6 +288,16 @@ export function useCMSContent() {
     } catch {}
     return INITIAL_METRICS;
   });
+  const [aboutPage, setAboutPage] = useState<CMSAboutPage>(() => {
+    try {
+      const cached = localStorage.getItem('brandshoots_about_page');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && typeof parsed === 'object') return { ...INITIAL_ABOUT_PAGE, ...parsed };
+      }
+    } catch {}
+    return INITIAL_ABOUT_PAGE;
+  });
   const [isLive, setIsLive] = useState<boolean>(false);
   const [heroReelsLoading, setHeroReelsLoading] = useState<boolean>(true);
   const [heroReelsError, setHeroReelsError] = useState<string | null>(null);
@@ -302,6 +315,7 @@ export function useCMSContent() {
       setAnnouncements(fallbackAnnouncements);
       setContact(INITIAL_CONTACT_PAGE);
       setMetrics(INITIAL_METRICS);
+      setAboutPage(INITIAL_ABOUT_PAGE);
       setIsLive(false);
       setHeroReelsLoading(false);
       setHeroReelsError(errorMessage || null);
@@ -407,6 +421,24 @@ export function useCMSContent() {
           };
           setMetrics(liveMetrics);
 
+          const rawAbout = data.about && typeof data.about === 'object'
+            ? data.about as CMSAboutPage
+            : INITIAL_ABOUT_PAGE;
+          const rawAboutReels = (rawAbout as any).reels;
+          const aboutReelsList: CMSAboutReel[] = Array.isArray(rawAboutReels)
+            ? rawAboutReels.filter(Boolean)
+            : rawAboutReels && typeof rawAboutReels === 'object'
+            ? Object.values(rawAboutReels)
+            : INITIAL_ABOUT_PAGE.reels;
+          const liveAboutPage: CMSAboutPage = {
+            climaxTitle: rawAbout.climaxTitle ?? INITIAL_ABOUT_PAGE.climaxTitle,
+            climaxHighlight: rawAbout.climaxHighlight ?? INITIAL_ABOUT_PAGE.climaxHighlight,
+            climaxWords: Array.isArray(rawAbout.climaxWords) ? rawAbout.climaxWords : INITIAL_ABOUT_PAGE.climaxWords,
+            reels: aboutReelsList.sort((a: any, b: any) => (a.order ?? 0) - (b.order ?? 0)),
+            updatedAt: rawAbout.updatedAt ?? Date.now(),
+          };
+          setAboutPage(liveAboutPage);
+
           try {
             localStorage.setItem('brandshoots_projects', JSON.stringify(liveProjects));
             localStorage.setItem('brandshoots_clients', JSON.stringify(liveClients));
@@ -419,6 +451,7 @@ export function useCMSContent() {
             localStorage.setItem('brandshoots_contact', JSON.stringify(liveContact));
             localStorage.setItem('brandshoots_site_settings', JSON.stringify(liveSettings));
             localStorage.setItem('brandshoots_metrics', JSON.stringify(liveMetrics));
+            localStorage.setItem('brandshoots_about_page', JSON.stringify(liveAboutPage));
           } catch {}
 
           setIsLive(true);
@@ -493,8 +526,25 @@ export function useCMSContent() {
         }
       };
 
+      const handleLocalAboutUpdate = (event: Event) => {
+        const detail = (event as CustomEvent<CMSAboutPage>).detail;
+        if (detail && typeof detail === 'object') {
+          setAboutPage(detail);
+        }
+      };
+
       // Storage events mirror confirmed updates from another tab, including deliberate empty arrays.
       const handleStorageUpdate = (event: StorageEvent) => {
+        if (event.key === 'brandshoots_about_page') {
+          if (event.newValue === null) {
+            setAboutPage(INITIAL_ABOUT_PAGE);
+          } else {
+            try {
+              const parsed = JSON.parse(event.newValue);
+              if (parsed && typeof parsed === 'object') setAboutPage(parsed);
+            } catch {}
+          }
+        }
         if (event.key === 'brandshoots_metrics') {
           if (event.newValue === null) {
             setMetrics(INITIAL_METRICS);
@@ -614,6 +664,7 @@ export function useCMSContent() {
       window.addEventListener('brandshoots_contact_updated', handleLocalContactUpdate);
       window.addEventListener('brandshoots_site_settings_updated', handleLocalSettingsUpdate);
       window.addEventListener('brandshoots_metrics_updated', handleLocalMetricsUpdate);
+      window.addEventListener('brandshoots_about_updated', handleLocalAboutUpdate);
       window.addEventListener('storage', handleStorageUpdate);
 
       return () => {
@@ -628,6 +679,7 @@ export function useCMSContent() {
         window.removeEventListener('brandshoots_contact_updated', handleLocalContactUpdate);
         window.removeEventListener('brandshoots_site_settings_updated', handleLocalSettingsUpdate);
         window.removeEventListener('brandshoots_metrics_updated', handleLocalMetricsUpdate);
+        window.removeEventListener('brandshoots_about_updated', handleLocalAboutUpdate);
         window.removeEventListener('storage', handleStorageUpdate);
       };
     } catch (error) {
@@ -650,6 +702,7 @@ export function useCMSContent() {
     announcements,
     contact,
     metrics,
+    aboutPage,
     isLive,
   };
 }

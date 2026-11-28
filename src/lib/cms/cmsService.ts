@@ -15,6 +15,8 @@ import {
   CMSResult,
   CMSMetricItem,
   CMSMetricsSection,
+  CMSAboutPage,
+  CMSAboutReel,
 } from '../../types/cms';
 import {
   INITIAL_PROJECTS,
@@ -29,6 +31,7 @@ import {
   INITIAL_CONTACT_PAGE,
   INITIAL_RESULTS,
   INITIAL_METRICS,
+  INITIAL_ABOUT_PAGE,
 } from './seedData';
 import { parseResultVideoUrl } from '../results/video';
 
@@ -148,6 +151,7 @@ export async function seedDatabase(forceOverwrite = false): Promise<{ success: b
       announcements: INITIAL_ANNOUNCEMENTS,
       contact: INITIAL_CONTACT_PAGE,
       metrics: INITIAL_METRICS,
+      about: INITIAL_ABOUT_PAGE,
     };
 
     // Seed only the known default branches. Never replace the complete `published`
@@ -693,6 +697,85 @@ export async function saveMetrics(metrics: CMSMetricsSection): Promise<void> {
 export async function resetMetricsToDefaults(): Promise<CMSMetricsSection> {
   await saveMetrics(INITIAL_METRICS);
   return INITIAL_METRICS;
+}
+
+// ----------------------------------------------------
+// ABOUT PAGE CRUD (3D REELS & CLIMAX)
+// ----------------------------------------------------
+export async function fetchPublishedAboutPage(): Promise<CMSAboutPage> {
+  try {
+    const snapshot = await get(ref(firebaseDb, 'published/about'));
+    if (snapshot.exists()) {
+      const data = snapshot.val() as CMSAboutPage;
+      if (data && typeof data === 'object') {
+        const rawReels = data.reels;
+        const reelsList: CMSAboutReel[] = Array.isArray(rawReels)
+          ? rawReels.filter(Boolean)
+          : rawReels && typeof rawReels === 'object'
+          ? Object.values(rawReels)
+          : [];
+        const normalized: CMSAboutPage = {
+          climaxTitle: data.climaxTitle ?? INITIAL_ABOUT_PAGE.climaxTitle,
+          climaxHighlight: data.climaxHighlight ?? INITIAL_ABOUT_PAGE.climaxHighlight,
+          climaxWords: Array.isArray(data.climaxWords) ? data.climaxWords : INITIAL_ABOUT_PAGE.climaxWords,
+          reels:
+            reelsList.length > 0
+              ? reelsList.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+              : INITIAL_ABOUT_PAGE.reels,
+          updatedAt: data.updatedAt ?? Date.now(),
+        };
+        cacheLocally('brandshoots_about_page', normalized);
+        return normalized;
+      }
+    }
+  } catch (err) {
+    console.warn('Firebase RTDB read note for about page:', err);
+  }
+
+  try {
+    const cached = localStorage.getItem('brandshoots_about_page');
+    if (cached) {
+      const parsed = JSON.parse(cached) as CMSAboutPage;
+      if (parsed && typeof parsed === 'object') {
+        const reels = Array.isArray(parsed.reels) ? parsed.reels : [];
+        return {
+          ...INITIAL_ABOUT_PAGE,
+          ...parsed,
+          reels:
+            reels.length > 0
+              ? reels.sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+              : INITIAL_ABOUT_PAGE.reels,
+        };
+      }
+    }
+  } catch {}
+
+  return INITIAL_ABOUT_PAGE;
+}
+
+export async function saveAboutPage(about: CMSAboutPage): Promise<void> {
+  const normalizedReels = (about.reels || []).map((reel, idx) => ({
+    ...reel,
+    order: idx,
+    visible: reel.visible !== false,
+    updatedAt: Date.now(),
+  }));
+
+  const payload: CMSAboutPage = {
+    climaxTitle: about.climaxTitle || INITIAL_ABOUT_PAGE.climaxTitle,
+    climaxHighlight: about.climaxHighlight || INITIAL_ABOUT_PAGE.climaxHighlight,
+    climaxWords: about.climaxWords || INITIAL_ABOUT_PAGE.climaxWords,
+    reels: normalizedReels,
+    updatedAt: Date.now(),
+  };
+
+  await set(ref(firebaseDb, 'published/about'), payload);
+  cacheAndDispatch('brandshoots_about_page', 'brandshoots_about_updated', payload);
+}
+
+export async function resetAboutPageToDefaults(): Promise<CMSAboutPage> {
+  await saveAboutPage(INITIAL_ABOUT_PAGE);
+  return INITIAL_ABOUT_PAGE;
 }
 
 const normalizeEmail = (email?: string): string => {

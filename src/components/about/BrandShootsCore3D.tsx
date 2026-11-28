@@ -1,7 +1,8 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useMemo } from 'react';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useCMSContent } from '../../lib/cms/useCMSContent';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,6 +60,28 @@ interface CardMeshItem {
 }
 
 export const BrandShootsCore3D: React.FC = () => {
+  const { aboutPage } = useCMSContent();
+
+  const activeReels = useMemo(() => {
+    if (aboutPage?.reels && aboutPage.reels.length > 0) {
+      const filtered = aboutPage.reels
+        .filter((r) => r.visible !== false)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      if (filtered.length > 0) {
+        return filtered.map((r) => ({
+          video: r.video,
+          poster: r.poster,
+          label: r.label,
+        }));
+      }
+    }
+    return BRAND_REELS;
+  }, [aboutPage]);
+
+  const climaxTitle = aboutPage?.climaxTitle || 'WE CREATE STORIES THAT';
+  const climaxHighlight = aboutPage?.climaxHighlight || 'MOVE PEOPLE.';
+  const climaxWords = aboutPage?.climaxWords || ['CREATE', 'SHOOT', 'GROW'];
+
   const sectionRef = useRef<HTMLElement>(null);
   const pinContainerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -247,7 +270,7 @@ export const BrandShootsCore3D: React.FC = () => {
       opacity: 0.45,
     });
 
-    BRAND_REELS.forEach((reel, i) => {
+    activeReels.forEach((reel, i) => {
       const cardGroup = new THREE.Group();
 
       // Simple, elegant rounded chassis
@@ -760,7 +783,7 @@ export const BrandShootsCore3D: React.FC = () => {
       scene.clear();
       renderer.dispose();
     };
-  }, []);
+  }, [activeReels]);
 
   return (
     <section
@@ -868,15 +891,16 @@ export const BrandShootsCore3D: React.FC = () => {
         >
           <div className="relative w-full px-6 py-5 rounded-2xl bg-[#05070B]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
             <h3 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight mb-2.5">
-              WE CREATE STORIES THAT <span className="text-[#008CFF]">MOVE PEOPLE.</span>
+              {climaxTitle} <span className="text-[#008CFF]">{climaxHighlight}</span>
             </h3>
 
             <div className="flex items-center justify-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#008CFF] font-bold mt-1.5">
-              <span>CREATE</span>
-              <span className="text-white/40">•</span>
-              <span>SHOOT</span>
-              <span className="text-white/40">•</span>
-              <span>GROW</span>
+              {(climaxWords || ['CREATE', 'SHOOT', 'GROW']).map((word, i) => (
+                <React.Fragment key={word}>
+                  {i > 0 && <span className="text-white/40">•</span>}
+                  <span>{word}</span>
+                </React.Fragment>
+              ))}
             </div>
           </div>
         </div>

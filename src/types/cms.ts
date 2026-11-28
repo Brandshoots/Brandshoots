@@ -223,6 +223,26 @@ export interface CMSMetricsSection {
   updatedAt?: number;
 }
 
+export interface CMSAboutReel {
+  id: string;
+  video: string;
+  poster: string;
+  label: string;
+  title?: string;
+  description?: string;
+  order: number;
+  visible: boolean;
+  updatedAt?: number;
+}
+
+export interface CMSAboutPage {
+  climaxTitle: string;
+  climaxHighlight: string;
+  climaxWords: string[];
+  reels: CMSAboutReel[];
+  updatedAt?: number;
+}
+
 export interface CMSDataState {
   projects: CMSProject[];
   clients: CMSClientLogo[];
@@ -235,5 +255,6 @@ export interface CMSDataState {
   settings: CMSSiteSettings | null;
   announcements: CMSAnnouncement[];
   contact: CMSContactPage | null;
+  about: CMSAboutPage | null;
   isLive: boolean;
 }

@@ -1,4 +1,4 @@
-import { CMSProject, CMSClientLogo, CMSHero, CMSHeroReel, CMSService, CMSTestimonial, CMSLeadership, CMSSiteSettings, CMSAnnouncement, CMSContactPage, CMSResult, CMSMetricsSection } from '../../types/cms';
+import { CMSProject, CMSClientLogo, CMSHero, CMSHeroReel, CMSService, CMSTestimonial, CMSLeadership, CMSSiteSettings, CMSAnnouncement, CMSContactPage, CMSResult, CMSMetricsSection, CMSAboutPage, CMSAboutReel } from '../../types/cms';
 import { CLIENT_PROJECTS, ALL_CLIENT_LOGOS } from '../../data/clientsData';
 import { HERO_REEL_VIDEOS } from '../../config/heroReels';
 
@@ -416,5 +416,76 @@ export const INITIAL_METRICS: CMSMetricsSection = {
       updatedAt: Date.now(),
     },
   ],
+  updatedAt: Date.now(),
+};
+
+export const INITIAL_ABOUT_REELS: CMSAboutReel[] = [
+  {
+    id: 'about-reel-1',
+    video: '/reels/wearebrandshoots_1777444216_3885805244420742638_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1777444216_3885805244420742638_77785749886.webp',
+    label: 'STUDIO ARCHIVE 01',
+    title: 'BrandShoots Studio Archive',
+    order: 0,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'about-reel-2',
+    video: '/reels/wearebrandshoots_1787252706_3968084628303865353_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1787252706_3968084628303865353_77785749886.webp',
+    label: 'BRAND FILM 02',
+    title: 'Cinematic Brand Film',
+    order: 1,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'about-reel-3',
+    video: '/reels/wearebrandshoots_1786854627_3964745654666992928_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1786854627_3964745654666992928_77785749886.webp',
+    label: 'COMMERCIAL 03',
+    title: 'Commercial Storytelling',
+    order: 2,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'about-reel-4',
+    video: '/reels/wearebrandshoots_1786454245_3961387117295433628_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1786454245_3961387117295433628_77785749886.webp',
+    label: '9:16 SOCIAL REEL 04',
+    title: 'High-Retention Vertical Reel',
+    order: 3,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'about-reel-5',
+    video: '/reels/wearebrandshoots_1788094941_3975150238988110104_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1788094941_3975150238988110104_77785749886.webp',
+    label: 'VISUAL CAMPAIGN 05',
+    title: 'Multi-Platform Visual Campaign',
+    order: 4,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+  {
+    id: 'about-reel-6',
+    video: '/reels/wearebrandshoots_1789541302_3987282906831722378_77785749886.mp4',
+    poster: '/reels/posters/wearebrandshoots_1789541302_3987282906831722378_77785749886.webp',
+    label: 'CREATIVE PRODUCTION 06',
+    title: 'Creative Visual Direction',
+    order: 5,
+    visible: true,
+    updatedAt: Date.now(),
+  },
+];
+
+export const INITIAL_ABOUT_PAGE: CMSAboutPage = {
+  climaxTitle: 'WE CREATE STORIES THAT',
+  climaxHighlight: 'MOVE PEOPLE.',
+  climaxWords: ['CREATE', 'SHOOT', 'GROW'],
+  reels: INITIAL_ABOUT_REELS,
   updatedAt: Date.now(),
 };

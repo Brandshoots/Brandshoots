@@ -22,6 +22,7 @@ import {
   X,
   Undo2,
   Settings2,
+  Compass,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { HeroSectionCMS } from './HeroSectionCMS';
@@ -33,6 +34,7 @@ import { ClienteleCMS } from './ClienteleCMS';
 import { TestimonialsCMS } from './TestimonialsCMS';
 import { PortfolioCMS } from './PortfolioCMS';
 import { ResultsCMS } from './ResultsCMS';
+import { AboutPageCMS } from './AboutPageCMS';
 import { ContactCMS } from './ContactCMS';
 import { GlobalSettingsCMS } from './GlobalSettingsCMS';
 import { canUndo, getLastActionDescription, undoLastAction } from '../../lib/cms/cmsHistory';
@@ -42,7 +44,7 @@ interface AdminDashboardProps {
   user: User | AdminUserSession;
 }
 
-type MainSection = 'home' | 'portfolio' | 'results' | 'contact' | 'settings';
+type MainSection = 'home' | 'portfolio' | 'results' | 'about' | 'contact' | 'settings';
 type HomeSubSection =
   | 'hero'
   | 'hero-reels'
@@ -438,7 +440,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
               <span className="font-sans text-base font-bold tracking-wide">Results</span>
             </button>
 
-            {/* 4. CONTACT */}
+            {/* 4. ABOUT PAGE (6 3D REELS) */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveMain('about');
+                setIsMobileMenuOpen(false);
+              }}
+              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
+                activeMain === 'about'
+                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
+                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
+              }`}
+            >
+              <Compass className="w-5 h-5 text-white" />
+              <span className="font-sans text-base font-bold tracking-wide">About Page (3D Reels)</span>
+            </button>
+
+            {/* 5. CONTACT */}
             <button
               type="button"
               onClick={() => {
@@ -501,6 +520,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
                 {activeMain === 'home' && `Home Page — ${activeHomeSub.toUpperCase()} SECTION`}
                 {activeMain === 'portfolio' && 'Portfolio — Project Reels Showcase'}
                 {activeMain === 'results' && 'Results — Client Case Studies'}
+                {activeMain === 'about' && 'About Page — 6 3D Core Reels & Climax'}
                 {activeMain === 'contact' && 'Contact — Inquiries & Lead Channels'}
                 {activeMain === 'settings' && 'Global Settings — Contact Channels & Footer'}
               </h1>
@@ -528,6 +548,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             <PortfolioCMS />
           ) : activeMain === 'results' ? (
             <ResultsCMS />
+          ) : activeMain === 'about' ? (
+            <AboutPageCMS />
           ) : activeMain === 'contact' ? (
             <ContactCMS />
           ) : activeMain === 'settings' ? (
