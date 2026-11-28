@@ -1,6 +1,7 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, browserLocalPersistence, setPersistence } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
+import { getStorage } from 'firebase/storage';
 
 export const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || "AIzaSyCENlBE_JcwqlhafEM8sh_L35MXMOKyRgM",
@@ -28,3 +29,6 @@ try {
 
 // Initialize Realtime Database
 export const firebaseDb = getDatabase(firebaseApp, firebaseConfig.databaseURL);
+
+// Initialize Firebase Storage
+export const firebaseStorage = getStorage(firebaseApp);

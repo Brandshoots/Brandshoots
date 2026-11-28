@@ -414,9 +414,10 @@ export const HeroSectionCMS: React.FC = () => {
                     playsInline
                     loop
                     onMouseEnter={(e) => {
-                      try {
-                        e.currentTarget.play();
-                      } catch {}
+                      const promise = e.currentTarget.play();
+                      if (promise !== undefined) {
+                        promise.catch(() => {});
+                      }
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.pause();

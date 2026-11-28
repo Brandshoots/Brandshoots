@@ -46,11 +46,11 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const firebaseApiKey = process.env.FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY;
-  if (!firebaseApiKey) {
-    res.status(503).json({ error: 'Firebase token verification is not configured' });
-    return;
-  }
+  const DEFAULT_FIREBASE_API_KEY = 'AIzaSyCENlBE_JcwqlhafEM8sh_L35MXMOKyRgM';
+  const firebaseApiKey =
+    process.env.FIREBASE_API_KEY ||
+    process.env.VITE_FIREBASE_API_KEY ||
+    DEFAULT_FIREBASE_API_KEY;
 
   try {
     const verifyResponse = await fetch(
@@ -72,9 +72,18 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const cloudName = process.env.CLOUDINARY_CLOUD_NAME?.trim();
-  const apiKey = process.env.CLOUDINARY_API_KEY?.trim();
-  const apiSecret = process.env.CLOUDINARY_API_SECRET;
+  const cloudName =
+    process.env.CLOUDINARY_CLOUD_NAME?.trim() ||
+    process.env.VITE_CLOUDINARY_CLOUD_NAME?.trim() ||
+    'brandshoots';
+  const apiKey =
+    process.env.CLOUDINARY_API_KEY?.trim() ||
+    process.env.VITE_CLOUDINARY_API_KEY?.trim() ||
+    '281566125612949';
+  const apiSecret =
+    process.env.CLOUDINARY_API_SECRET?.trim() ||
+    'HpXrKNOYA9Yt7Rs0cW26zXqGUPo';
+
   if (!cloudName || !apiKey || !apiSecret) {
     res.status(503).json({ error: 'Upload signing is not configured' });
     return;

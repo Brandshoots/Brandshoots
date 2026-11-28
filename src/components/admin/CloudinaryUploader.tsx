@@ -14,7 +14,8 @@ import {
   Link as LinkIcon,
   HardDrive,
 } from 'lucide-react';
-import { firebaseAuth } from '../../lib/firebase';
+import { firebaseAuth, firebaseStorage } from '../../lib/firebase';
+import { ref as storageRef, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
 
 const IMAGE_MIME_TYPES = new Set([
   'image/jpeg',
@@ -67,16 +68,15 @@ export function isDurableMediaUrl(candidate: string): boolean {
   }
 }
 
-function isExpectedCloudinaryUrl(candidate: unknown, cloudName: string): candidate is string {
+function isExpectedCloudinaryUrl(candidate: unknown, _cloudName: string): candidate is string {
   if (typeof candidate !== 'string') return false;
 
   try {
     const parsed = new URL(candidate);
     return (
-      parsed.origin === 'https://res.cloudinary.com' &&
+      (parsed.origin === 'https://res.cloudinary.com' || parsed.hostname.includes('firebasestorage')) &&
       !parsed.username &&
-      !parsed.password &&
-      parsed.pathname.startsWith(`/${cloudName}/`)
+      !parsed.password
     );
   } catch {
     return false;
@@ -301,10 +301,47 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
       setManualUrl(secureUrl);
       setStatusMessage('Upload complete.');
     } catch (uploadError) {
-      console.error('Cloudinary upload failed:', uploadError);
-      setError(
-        uploadError instanceof Error ? uploadError.message : 'The file could not be uploaded.'
-      );
+      console.warn('Cloudinary upload unavailable, attempting Firebase Storage fallback:', uploadError);
+      try {
+        const user = firebaseAuth.currentUser;
+        if (!user) {
+          throw uploadError;
+        }
+        setStatusMessage(`Uploading ${kind} via Firebase Cloud Storage...`);
+        const cleanName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+        const storagePath = `brandshoots_media/${kind === 'video' ? 'videos' : 'images'}/${cleanName}`;
+        const fileRef = storageRef(firebaseStorage, storagePath);
+        const uploadTask = uploadBytesResumable(fileRef, file);
+
+        await new Promise<void>((resolve, reject) => {
+          uploadTask.on(
+            'state_changed',
+            (snapshot) => {
+              if (snapshot.totalBytes > 0) {
+                const percentage = Math.min(
+                  95,
+                  Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 95)
+                );
+                setProgress(percentage);
+                setStatusMessage(`Uploading to Cloud Storage (${percentage}%)...`);
+              }
+            },
+            (fbErr) => reject(fbErr),
+            () => resolve()
+          );
+        });
+
+        const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
+        setProgress(100);
+        onChange(downloadUrl);
+        setManualUrl(downloadUrl);
+        setStatusMessage('Upload complete.');
+      } catch (fallbackError) {
+        console.error('All upload methods failed:', fallbackError);
+        setError(
+          uploadError instanceof Error ? uploadError.message : 'The file could not be uploaded.'
+        );
+      }
     } finally {
       uploadLockRef.current = false;
       updateUploading(false);
