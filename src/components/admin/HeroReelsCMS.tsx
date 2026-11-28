@@ -9,6 +9,7 @@ import {
   EyeOff,
   Film,
   GripVertical,
+  Layers,
   Loader2,
   Play,
   Plus,
@@ -24,6 +25,63 @@ import { INITIAL_HERO_REELS } from '../../lib/cms/seedData';
 import { pushUndoAction } from '../../lib/cms/cmsHistory';
 import { SimpleReelModal } from './SimpleReelModal';
 import { isDurableMediaUrl } from './CloudinaryUploader';
+
+// Helper to compute 3D amphitheater stage position metadata
+const getReelPositionInfo = (index: number, reel: CMSHeroReel) => {
+  const titleOrId = `${reel.title || ''} ${reel.id || ''}`.toLowerCase();
+  if (titleOrId.includes('middle')) {
+    return {
+      orderNumber: index + 1,
+      badge: '🎯 CENTER FOCUS',
+      badgeClass: 'bg-[#008CFF] text-black font-black border-[#008CFF] shadow-[0_0_14px_rgba(0,140,255,0.45)]',
+      stageTag: 'Front & Center Stage (Autoplays on load)',
+      tagColor: 'text-[#008CFF] bg-[#008CFF]/15 border-[#008CFF]/30',
+    };
+  }
+  if (index === 0 || titleOrId.includes('left-left') || titleOrId.includes('left left')) {
+    return {
+      orderNumber: index + 1,
+      badge: '⏪ FAR LEFT',
+      badgeClass: 'bg-amber-400 text-black font-black border-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.35)]',
+      stageTag: 'Stage Outer Left',
+      tagColor: 'text-amber-300 bg-amber-400/15 border-amber-400/30',
+    };
+  }
+  if (index === 1 || titleOrId.includes('left')) {
+    return {
+      orderNumber: index + 1,
+      badge: '👈 INNER LEFT',
+      badgeClass: 'bg-sky-400 text-black font-black border-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.35)]',
+      stageTag: 'Stage Left',
+      tagColor: 'text-sky-300 bg-sky-400/15 border-sky-400/30',
+    };
+  }
+  if (index === 2) {
+    return {
+      orderNumber: index + 1,
+      badge: '🎯 CENTER FOCUS',
+      badgeClass: 'bg-[#008CFF] text-black font-black border-[#008CFF] shadow-[0_0_14px_rgba(0,140,255,0.45)]',
+      stageTag: 'Front & Center Stage (Autoplays on load)',
+      tagColor: 'text-[#008CFF] bg-[#008CFF]/15 border-[#008CFF]/30',
+    };
+  }
+  if (index === 3 || titleOrId.includes('right')) {
+    return {
+      orderNumber: index + 1,
+      badge: '👉 INNER RIGHT',
+      badgeClass: 'bg-teal-400 text-black font-black border-teal-400 shadow-[0_0_10px_rgba(45,212,191,0.35)]',
+      stageTag: 'Stage Right',
+      tagColor: 'text-teal-300 bg-teal-400/15 border-teal-400/30',
+    };
+  }
+  return {
+    orderNumber: index + 1,
+    badge: `🔄 SLOT #${index + 1}`,
+    badgeClass: 'bg-white/10 text-white font-bold border-white/25',
+    stageTag: '360° Amphitheater Loop',
+    tagColor: 'text-purple-300 bg-purple-400/15 border-purple-400/30',
+  };
+};
 
 export const HeroReelsCMS: React.FC = () => {
   const [publishedReels, setPublishedReels] = useState<CMSHeroReel[]>(INITIAL_HERO_REELS);
@@ -385,6 +443,52 @@ export const HeroReelsCMS: React.FC = () => {
         </div>
       )}
 
+      {/* 3D Stage Order Guide Banner */}
+      <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-[#008CFF]/10 via-[#0A0D14] to-purple-500/10 p-4 sm:p-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start sm:items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#008CFF]/20 border border-[#008CFF]/40 flex items-center justify-center text-[#008CFF] shrink-0">
+              <Layers className="w-5 h-5" />
+            </div>
+            <div>
+              <h4 className="text-sm sm:text-base font-bold text-white tracking-wide flex items-center gap-2">
+                <span>3D Hero Stage Carousel Order</span>
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#008CFF]/25 text-[#008CFF] border border-[#008CFF]/40">
+                  {reels.length} SLOTS
+                </span>
+              </h4>
+              <p className="text-xs text-white/60 font-sans mt-0.5">
+                Drag cards or use <span className="inline-flex items-center px-1 py-0.5 rounded bg-white/10 text-white font-mono text-[10px] font-bold">↑</span> / <span className="inline-flex items-center px-1 py-0.5 rounded bg-white/10 text-white font-mono text-[10px] font-bold">↓</span> buttons to reorder any slot.
+              </p>
+            </div>
+          </div>
+
+          {/* Stage Position Key */}
+          <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <div className="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              <span>#1 Far Left</span>
+            </div>
+            <div className="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/35 text-sky-300 font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-sky-400" />
+              <span>#2 Inner Left</span>
+            </div>
+            <div className="px-2.5 py-1 rounded-lg bg-[#008CFF]/25 border border-[#008CFF]/60 text-white font-black flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,140,255,0.3)]">
+              <span className="w-2 h-2 rounded-full bg-[#008CFF] animate-pulse" />
+              <span>🎯 #3 CENTER FOCUS</span>
+            </div>
+            <div className="px-2.5 py-1 rounded-lg bg-teal-400/15 border border-teal-400/35 text-teal-300 font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-teal-400" />
+              <span>#4 Inner Right</span>
+            </div>
+            <div className="px-2.5 py-1 rounded-lg bg-purple-400/15 border border-purple-400/30 text-purple-300 font-semibold flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-purple-400" />
+              <span>#5+ 360° Loop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Grid */}
       {isLoading ? (
         <div className="flex min-h-64 items-center justify-center rounded-2xl border border-white/10 bg-[#070B12]/80">
@@ -406,6 +510,7 @@ export const HeroReelsCMS: React.FC = () => {
           {reels.map((reel, index) => {
             const isDisabled = reel.visible === false;
             const isDropTarget = dragOverIndex === index && draggedIndex !== index;
+            const posInfo = getReelPositionInfo(index, reel);
 
             return (
               <div
@@ -444,14 +549,20 @@ export const HeroReelsCMS: React.FC = () => {
                     className="w-full h-full object-cover"
                   />
 
-                  {/* Top Left: Drag Handle + Slot Index */}
-                  <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-10">
-                    <div
-                      className="px-2 py-1 rounded-lg bg-black/85 backdrop-blur-md border border-white/20 text-xs font-mono font-bold text-white flex items-center gap-1 cursor-grab active:cursor-grabbing"
-                      title="Drag to reorder"
-                    >
-                      <GripVertical className="w-3.5 h-3.5 text-white/60" />
-                      <span>#{index + 1}</span>
+                  {/* Top Left: Drag Handle + Prominent Reel Number & Position Badge */}
+                  <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 z-10 pointer-events-none">
+                    <div className="flex items-center gap-1.5">
+                      <div
+                        className="pointer-events-auto px-2.5 py-1 rounded-lg bg-black/90 backdrop-blur-md border border-white/30 text-xs sm:text-sm font-mono font-black text-white flex items-center gap-1 cursor-grab active:cursor-grabbing shadow-lg"
+                        title="Drag to reorder"
+                      >
+                        <GripVertical className="w-3.5 h-3.5 text-white/60" />
+                        <span className="text-[#008CFF]">#</span>
+                        <span>{index + 1}</span>
+                      </div>
+                      <span className={`px-2 py-0.5 rounded-md text-[9.5px] font-mono tracking-wider uppercase border ${posInfo.badgeClass}`}>
+                        {posInfo.badge}
+                      </span>
                     </div>
                   </div>
 
@@ -533,8 +644,8 @@ export const HeroReelsCMS: React.FC = () => {
                   )}
                 </div>
 
-                {/* Card Details */}
-                <div className="p-3.5 bg-black/85 border-t border-white/10 flex-1 flex flex-col justify-between gap-2">
+                {/* Card Details with Clear Order & Position */}
+                <div className="p-3.5 bg-black/85 border-t border-white/10 flex-1 flex flex-col justify-between gap-2.5">
                   <div>
                     <h3 className="font-sans text-sm font-bold text-white leading-snug line-clamp-1">
                       {reel.title || 'Untitled Reel'}
@@ -547,6 +658,18 @@ export const HeroReelsCMS: React.FC = () => {
                         {reel.description}
                       </p>
                     )}
+                  </div>
+
+                  <div className="pt-2 border-t border-white/10 flex flex-col gap-1.5 text-xs font-mono">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-white bg-white/10 px-2 py-0.5 rounded text-[11px] tracking-wider">
+                        REEL #{index + 1}
+                      </span>
+                      <span className="text-[11px] text-white/40">of {reels.length}</span>
+                    </div>
+                    <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border text-center truncate ${posInfo.tagColor}`}>
+                      {posInfo.stageTag}
+                    </span>
                   </div>
                 </div>
               </div>

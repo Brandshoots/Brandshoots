@@ -15,6 +15,7 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
+  Layers,
 } from 'lucide-react';
 import { CMSHero, CMSHeroReel } from '../../types/cms';
 import {
@@ -27,6 +28,63 @@ import { INITIAL_HERO, INITIAL_HERO_REELS } from '../../lib/cms/seedData';
 import { SimpleReelModal } from './SimpleReelModal';
 import { isDurableMediaUrl } from './CloudinaryUploader';
 import { pushUndoAction } from '../../lib/cms/cmsHistory';
+
+// Helper to compute 3D amphitheater stage position metadata
+const getReelPositionInfo = (index: number, reel: CMSHeroReel) => {
+  const titleOrId = `${reel.title || ''} ${reel.id || ''}`.toLowerCase();
+  if (titleOrId.includes('middle')) {
+    return {
+      orderNumber: index + 1,
+      badge: '🎯 CENTER FOCUS',
+      badgeClass: 'bg-[#008CFF] text-black font-black border-[#008CFF] shadow-[0_0_14px_rgba(0,140,255,0.45)]',
+      stageTag: 'Front & Center Stage (Autoplays on load)',
+      tagColor: 'text-[#008CFF] bg-[#008CFF]/15 border-[#008CFF]/30',
+    };
+  }
+  if (index === 0 || titleOrId.includes('left-left') || titleOrId.includes('left left')) {
+    return {
+      orderNumber: index + 1,
+      badge: '⏪ FAR LEFT',
+      badgeClass: 'bg-amber-400 text-black font-black border-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.35)]',
+      stageTag: 'Stage Outer Left',
+      tagColor: 'text-amber-300 bg-amber-400/15 border-amber-400/30',
+    };
+  }
+  if (index === 1 || titleOrId.includes('left')) {
+    return {
+      orderNumber: index + 1,
+      badge: '👈 INNER LEFT',
+      badgeClass: 'bg-sky-400 text-black font-black border-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.35)]',
+      stageTag: 'Stage Left',
+      tagColor: 'text-sky-300 bg-sky-400/15 border-sky-400/30',
+    };
+  }
+  if (index === 2) {
+    return {
+      orderNumber: index + 1,
+      badge: '🎯 CENTER FOCUS',
+      badgeClass: 'bg-[#008CFF] text-black font-black border-[#008CFF] shadow-[0_0_14px_rgba(0,140,255,0.45)]',
+      stageTag: 'Front & Center Stage (Autoplays on load)',
+      tagColor: 'text-[#008CFF] bg-[#008CFF]/15 border-[#008CFF]/30',
+    };
+  }
+  if (index === 3 || titleOrId.includes('right')) {
+    return {
+      orderNumber: index + 1,
+      badge: '👉 INNER RIGHT',
+      badgeClass: 'bg-teal-400 text-black font-black border-teal-400 shadow-[0_0_10px_rgba(45,212,191,0.35)]',
+      stageTag: 'Stage Right',
+      tagColor: 'text-teal-300 bg-teal-400/15 border-teal-400/30',
+    };
+  }
+  return {
+    orderNumber: index + 1,
+    badge: `🔄 SLOT #${index + 1}`,
+    badgeClass: 'bg-white/10 text-white font-bold border-white/25',
+    stageTag: '360° Amphitheater Loop',
+    tagColor: 'text-purple-300 bg-purple-400/15 border-purple-400/30',
+  };
+};
 
 export const HeroSectionCMS: React.FC = () => {
   // Navigation Tabs: 'desktop-reels' vs 'mobile-view'
@@ -379,6 +437,52 @@ export const HeroSectionCMS: React.FC = () => {
       {/* =============================================================== */}
       {activeTab === 'desktop-reels' && (
         <div className="space-y-6">
+          {/* 3D Stage Order Guide Banner */}
+          <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-[#008CFF]/10 via-[#0A0D14] to-purple-500/10 p-4 sm:p-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#008CFF]/20 border border-[#008CFF]/40 flex items-center justify-center text-[#008CFF] shrink-0">
+                  <Layers className="w-5 h-5" />
+                </div>
+                <div>
+                  <h4 className="text-sm sm:text-base font-bold text-white tracking-wide flex items-center gap-2">
+                    <span>3D Hero Stage Carousel Order</span>
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#008CFF]/25 text-[#008CFF] border border-[#008CFF]/40">
+                      {reels.length} SLOTS
+                    </span>
+                  </h4>
+                  <p className="text-xs text-white/60 font-sans mt-0.5">
+                    Numbered in cylinder order. Use <span className="inline-flex items-center px-1 py-0.5 rounded bg-white/10 text-white font-mono text-[10px] font-bold">↑</span> and <span className="inline-flex items-center px-1 py-0.5 rounded bg-white/10 text-white font-mono text-[10px] font-bold">↓</span> buttons to reorder any slot.
+                  </p>
+                </div>
+              </div>
+
+              {/* Stage Position Key */}
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+                <div className="px-2.5 py-1 rounded-lg bg-amber-400/15 border border-amber-400/35 text-amber-300 font-semibold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-amber-400" />
+                  <span>#1 Far Left</span>
+                </div>
+                <div className="px-2.5 py-1 rounded-lg bg-sky-400/15 border border-sky-400/35 text-sky-300 font-semibold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-sky-400" />
+                  <span>#2 Inner Left</span>
+                </div>
+                <div className="px-2.5 py-1 rounded-lg bg-[#008CFF]/25 border border-[#008CFF]/60 text-white font-black flex items-center gap-1.5 shadow-[0_0_12px_rgba(0,140,255,0.3)]">
+                  <span className="w-2 h-2 rounded-full bg-[#008CFF] animate-pulse" />
+                  <span>🎯 #3 CENTER FOCUS</span>
+                </div>
+                <div className="px-2.5 py-1 rounded-lg bg-teal-400/15 border border-teal-400/35 text-teal-300 font-semibold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-teal-400" />
+                  <span>#4 Inner Right</span>
+                </div>
+                <div className="px-2.5 py-1 rounded-lg bg-purple-400/15 border border-purple-400/30 text-purple-300 font-semibold flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-purple-400" />
+                  <span>#5+ 360° Loop</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs font-mono text-white/50 uppercase tracking-wider">
               <span>Slots Arranged in 360° Amphitheater Cylinder</span>
@@ -400,123 +504,142 @@ export const HeroSectionCMS: React.FC = () => {
 
           {/* Grid of all 3D Hero Reels */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6">
-            {reels.map((reel, index) => (
-              <div
-                key={reel.id}
-                className="group relative rounded-2xl overflow-hidden bg-[#0A0D14] border border-white/10 flex flex-col transition-all hover:border-white/35 hover:shadow-[0_16px_40px_rgba(0,0,0,0.9)]"
-              >
-                {/* 9:16 Video / Poster Container */}
-                <div className="relative w-full aspect-[9/16] bg-black overflow-hidden">
-                  <video
-                    src={reel.src}
-                    poster={reel.poster}
-                    muted
-                    playsInline
-                    loop
-                    onMouseEnter={(e) => {
-                      const promise = e.currentTarget.play();
-                      if (promise !== undefined) {
-                        promise.catch(() => {});
-                      }
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.pause();
-                      e.currentTarget.currentTime = 0;
-                    }}
-                    className="w-full h-full object-cover"
-                  />
+            {reels.map((reel, index) => {
+              const posInfo = getReelPositionInfo(index, reel);
 
-                  {/* Slot Index Badge */}
-                  <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-black/85 backdrop-blur-md border border-white/20 text-xs font-mono font-bold text-white shadow-md">
-                    #{index + 1}
-                  </div>
-
-                  {/* Reel management controls */}
-                  <div className="absolute top-2.5 right-2.5 grid grid-cols-2 gap-1.5 z-10">
-                    <button
-                      type="button"
-                      onClick={() => void moveReel(index, -1)}
-                      disabled={isSavingReels || index === 0}
-                      className="w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
-                      title="Move reel up"
-                      aria-label={`Move ${reel.title} up`}
-                    >
-                      <ArrowUp className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void moveReel(index, 1)}
-                      disabled={isSavingReels || index === reels.length - 1}
-                      className="w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
-                      title="Move reel down"
-                      aria-label={`Move ${reel.title} down`}
-                    >
-                      <ArrowDown className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void toggleReelVisibility(reel.id)}
-                      disabled={isSavingReels}
-                      className="w-8 h-8 rounded-lg bg-black/90 hover:bg-[#008CFF] border border-white/25 hover:border-[#008CFF] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
-                      title={reel.visible ? 'Hide reel' : 'Show reel'}
-                      aria-label={`${reel.visible ? 'Hide' : 'Show'} ${reel.title}`}
-                      aria-pressed={!reel.visible}
-                    >
-                      {reel.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSaveError(null);
-                        openReplaceModal(reel, index);
+              return (
+                <div
+                  key={reel.id}
+                  className="group relative rounded-2xl overflow-hidden bg-[#0A0D14] border border-white/10 flex flex-col transition-all hover:border-white/35 hover:shadow-[0_16px_40px_rgba(0,0,0,0.9)]"
+                >
+                  {/* 9:16 Video / Poster Container */}
+                  <div className="relative w-full aspect-[9/16] bg-black overflow-hidden">
+                    <video
+                      src={reel.src}
+                      poster={reel.poster}
+                      muted
+                      playsInline
+                      loop
+                      onMouseEnter={(e) => {
+                        const promise = e.currentTarget.play();
+                        if (promise !== undefined) {
+                          promise.catch(() => {});
+                        }
                       }}
-                      disabled={isSavingReels}
-                      className="group/replace w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
-                      title="Replace this reel"
-                      aria-label="Replace reel"
-                    >
-                      <RefreshCw className="w-3.5 h-3.5 transition-transform duration-300 group-hover/replace:rotate-180" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleRemoveReel(reel.id)}
-                      disabled={isSavingReels}
-                      className="group/remove col-span-2 w-full h-8 rounded-lg bg-black/90 hover:bg-red-600 border border-white/25 hover:border-red-600 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
-                      title="Remove reel"
-                      aria-label="Remove reel"
-                    >
-                      <Trash2 className="w-3.5 h-3.5 transition-transform duration-200 group-hover/remove:scale-110" />
-                    </button>
-                  </div>
+                      onMouseLeave={(e) => {
+                        e.currentTarget.pause();
+                        e.currentTarget.currentTime = 0;
+                      }}
+                      className="w-full h-full object-cover"
+                    />
 
-                  {!reel.visible && (
-                    <div className="absolute inset-x-0 bottom-0 bg-black/85 px-3 py-2 text-center text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
-                      Hidden from public view
+                    {/* Prominent Slot Index & Stage Position Badge */}
+                    <div className="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 z-10 pointer-events-none">
+                      <div className="flex items-center gap-1.5">
+                        <div className="px-2.5 py-1 rounded-lg bg-black/90 backdrop-blur-md border border-white/30 text-white font-mono font-black text-xs sm:text-sm tracking-wider shadow-lg flex items-center gap-0.5">
+                          <span className="text-[#008CFF]">#</span>
+                          <span>{index + 1}</span>
+                        </div>
+                        <span className={`px-2 py-0.5 rounded-md text-[9.5px] font-mono tracking-wider uppercase border ${posInfo.badgeClass}`}>
+                          {posInfo.badge}
+                        </span>
+                      </div>
                     </div>
-                  )}
-                </div>
 
-                {/* Bottom Info Bar */}
-                <div className="p-3.5 bg-black/85 border-t border-white/10 flex flex-col gap-2.5 flex-1 justify-between">
-                  <div>
-                    <h3
-                      className="font-sans text-sm sm:text-base font-bold text-white leading-snug line-clamp-2"
-                      title={reel.title}
-                    >
-                      {reel.title || 'Untitled Reel'}
-                    </h3>
-                    <span className="block mt-1 text-xs font-mono font-semibold text-white/60 tracking-wider truncate">
-                      {reel.client || 'BrandShoots'}
-                    </span>
+                    {/* Reel management controls */}
+                    <div className="absolute top-2.5 right-2.5 grid grid-cols-2 gap-1.5 z-10">
+                      <button
+                        type="button"
+                        onClick={() => void moveReel(index, -1)}
+                        disabled={isSavingReels || index === 0}
+                        className="w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
+                        title="Move reel up"
+                        aria-label={`Move ${reel.title} up`}
+                      >
+                        <ArrowUp className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void moveReel(index, 1)}
+                        disabled={isSavingReels || index === reels.length - 1}
+                        className="w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
+                        title="Move reel down"
+                        aria-label={`Move ${reel.title} down`}
+                      >
+                        <ArrowDown className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void toggleReelVisibility(reel.id)}
+                        disabled={isSavingReels}
+                        className="w-8 h-8 rounded-lg bg-black/90 hover:bg-[#008CFF] border border-white/25 hover:border-[#008CFF] text-white flex items-center justify-center transition-all cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
+                        title={reel.visible ? 'Hide reel' : 'Show reel'}
+                        aria-label={`${reel.visible ? 'Hide' : 'Show'} ${reel.title}`}
+                        aria-pressed={!reel.visible}
+                      >
+                        {reel.visible ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSaveError(null);
+                          openReplaceModal(reel, index);
+                        }}
+                        disabled={isSavingReels}
+                        className="group/replace w-8 h-8 rounded-lg bg-black/90 hover:bg-white border border-white/25 hover:border-white text-white hover:text-black flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
+                        title="Replace this reel"
+                        aria-label="Replace reel"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5 transition-transform duration-300 group-hover/replace:rotate-180" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => void handleRemoveReel(reel.id)}
+                        disabled={isSavingReels}
+                        className="group/remove col-span-2 w-full h-8 rounded-lg bg-black/90 hover:bg-red-600 border border-white/25 hover:border-red-600 text-white flex items-center justify-center transition-all duration-200 cursor-pointer shadow-lg disabled:cursor-not-allowed disabled:opacity-35"
+                        title="Remove reel"
+                        aria-label="Remove reel"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 transition-transform duration-200 group-hover/remove:scale-110" />
+                      </button>
+                    </div>
+
+                    {!reel.visible && (
+                      <div className="absolute inset-x-0 bottom-0 bg-black/85 px-3 py-2 text-center text-[10px] font-mono font-bold uppercase tracking-wider text-amber-300">
+                        Hidden from public view
+                      </div>
+                    )}
                   </div>
 
-                  <div className="pt-2.5 border-t border-white/5 flex items-center justify-between text-xs font-mono text-white/40">
-                    <span className="font-semibold text-white/60">Slot #{index + 1}</span>
-                    <span className="text-[11px] text-white/30 uppercase tracking-wider">3D Cylinder</span>
+                  {/* Bottom Info Bar with Clear Order & Position */}
+                  <div className="p-3.5 bg-black/85 border-t border-white/10 flex flex-col gap-2.5 flex-1 justify-between">
+                    <div>
+                      <h3
+                        className="font-sans text-sm sm:text-base font-bold text-white leading-snug line-clamp-2"
+                        title={reel.title}
+                      >
+                        {reel.title || 'Untitled Reel'}
+                      </h3>
+                      <span className="block mt-1 text-xs font-mono font-semibold text-white/60 tracking-wider truncate">
+                        {reel.client || 'BrandShoots'}
+                      </span>
+                    </div>
+
+                    <div className="pt-2.5 border-t border-white/5 flex flex-col gap-1.5 text-xs font-mono">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-white bg-white/10 px-2 py-0.5 rounded text-[11px] tracking-wider">
+                          REEL #{index + 1}
+                        </span>
+                        <span className="text-[11px] text-white/40">of {reels.length}</span>
+                      </div>
+                      <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border text-center truncate ${posInfo.tagColor}`}>
+                        {posInfo.stageTag}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
