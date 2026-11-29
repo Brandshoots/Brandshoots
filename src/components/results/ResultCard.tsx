@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { ArrowRight, ExternalLink, Play } from 'lucide-react';
 import { CMSResult } from '../../types/cms';
+import { CLIENT_PROJECTS } from '../../data/clientsData';
 import {
   formatDerivedGrowth,
   formatDurationMonths,
@@ -22,6 +23,17 @@ interface MetricRowProps {
   before: number | null;
   after: number | null;
 }
+
+const resolveReelVideoUrl = (result: CMSResult): string | null => {
+  if (result.reelVideoUrl?.trim()) return result.reelVideoUrl.trim();
+  const normalizedName = result.clientName.toLowerCase().trim();
+  const matchedProject = CLIENT_PROJECTS.find(
+    (project) =>
+      (result.clientId && (project.id === result.clientId || project.slug === result.clientId)) ||
+      project.name.toLowerCase().trim() === normalizedName
+  );
+  return matchedProject?.videoUrl?.trim() || null;
+};
 
 const MetricRow: React.FC<MetricRowProps> = ({ label, before, after }) => {
   if (before === null && after === null) return null;
@@ -68,11 +80,16 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   layout = 'card',
   index,
 }) => {
+  const [isReelPlaying, setIsReelPlaying] = useState(false);
   const video = parseResultVideoUrl(result.videoUrl);
+  const reelSrc = useMemo(() => resolveReelVideoUrl(result), [result]);
   const hasBeforeShot = isRealScreenshotUrl(result.beforeScreenshotUrl);
   const hasAfterShot = isRealScreenshotUrl(result.afterScreenshotUrl);
   const hasAnyScreenshot = hasBeforeShot || hasAfterShot;
-  const hasDuration = result.durationMonths !== null && Number.isSafeInteger(result.durationMonths) && result.durationMonths > 0;
+  const hasDuration =
+    result.durationMonths !== null &&
+    Number.isSafeInteger(result.durationMonths) &&
+    result.durationMonths > 0;
   const hasMetrics =
     result.beforeFollowers !== null ||
     result.afterFollowers !== null ||
@@ -158,7 +175,80 @@ export const ResultCard: React.FC<ResultCardProps> = ({
     </div>
   ) : null;
 
-  const videoThumbnailBlock = video && hasPoster ? (
+  const reelPlayerBlock = reelSrc ? (
+    <div className="w-full">
+      <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
+        {isReelPlaying ? (
+          <video
+            src={reelSrc}
+            poster={result.videoPosterUrl || undefined}
+            controls
+            autoPlay
+            playsInline
+            loop
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <button
+            type="button"
+            data-result-video-placeholder
+            data-result-video-type="reel"
+            onClick={() => setIsReelPlaying(true)}
+            aria-label={`Watch ${result.clientName} reel`}
+            className="group/video relative flex h-full w-full items-center justify-center overflow-hidden bg-black text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
+          >
+            {hasPoster ? (
+              <img
+                src={result.videoPosterUrl}
+                alt={`${result.clientName} reel preview`}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover/video:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            ) : (
+              <video
+                src={reelSrc}
+                preload="metadata"
+                muted
+                playsInline
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+              />
+            )}
+            <span className="absolute inset-0 bg-black/25 transition-colors group-hover/video:bg-black/15" />
+            <span className="relative inline-flex min-h-[44px] items-center gap-2.5 bg-black/80 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors group-hover/video:bg-[#1497F5]">
+              <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              Watch Reel
+            </span>
+          </button>
+        )}
+      </div>
+
+      {video && (
+        <div className="mt-3 flex items-center justify-between gap-3">
+          {video.type === 'youtube' ? (
+            <button
+              type="button"
+              onClick={() => (onPlayVideo ?? onViewCaseStudy)(result)}
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-[#1497F5]"
+            >
+              <Play className="h-3.5 w-3.5" aria-hidden="true" />
+              Watch on YouTube
+            </button>
+          ) : (
+            <a
+              href={video.originalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-white/70 transition-colors hover:text-[#1497F5]"
+            >
+              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              Open on Instagram
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  ) : video && hasPoster ? (
     video.type === 'youtube' ? (
       <button
         type="button"
@@ -166,7 +256,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
         data-result-video-type="youtube"
         onClick={() => (onPlayVideo ?? onViewCaseStudy)(result)}
         aria-label={`Watch ${result.clientName} video`}
-        className="group/video relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
+        className="group/video relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-black text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
       >
         <img
           src={result.videoPosterUrl}
@@ -189,7 +279,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
         data-result-video-placeholder
         data-result-video-type={video.type}
         aria-label={`Watch ${result.clientName} video on Instagram`}
-        className="group/video relative flex aspect-video w-full items-center justify-center overflow-hidden bg-black text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
+        className="group/video relative flex aspect-[9/16] w-full items-center justify-center overflow-hidden bg-black text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
       >
         <img
           src={result.videoPosterUrl}
@@ -207,7 +297,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
     )
   ) : null;
 
-  const videoTextAction = video && !hasPoster ? (
+  const videoTextAction = video && !reelSrc && !hasPoster ? (
     video.type === 'youtube' ? (
       <button
         type="button"
@@ -253,7 +343,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
 
   // Full-width editorial case-study spread for /results
   if (layout === 'editorial' || layout === 'spotlight') {
-    const visualColumnContent = screenshotsBlock || videoThumbnailBlock;
+    const hasVisualRight = Boolean(screenshotsBlock || reelPlayerBlock);
 
     return (
       <article
@@ -267,7 +357,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
         </header>
 
         <div className="mt-10 grid min-w-0 grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          <div className={`min-w-0 space-y-8 ${visualColumnContent ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
+          <div className={`min-w-0 space-y-8 ${hasVisualRight ? 'lg:col-span-6' : 'lg:col-span-12'}`}>
             {hasMetrics && (
               <div className="border-y border-white/15 py-5">
                 <MetricRow label="Followers" before={result.beforeFollowers} after={result.afterFollowers} />
@@ -289,13 +379,14 @@ export const ResultCard: React.FC<ResultCardProps> = ({
             </div>
           </div>
 
-          {visualColumnContent && (
-            <div className="min-w-0 space-y-6 lg:col-span-7">
+          {hasVisualRight && (
+            <div className="min-w-0 space-y-8 lg:col-span-6">
               {screenshotsBlock}
-              {screenshotsBlock && videoThumbnailBlock && (
-                <div className="pt-2">{videoThumbnailBlock}</div>
+              {reelPlayerBlock && (
+                <div className="mx-auto w-full max-w-[320px] lg:ml-auto lg:mr-0">
+                  {reelPlayerBlock}
+                </div>
               )}
-              {!screenshotsBlock && videoThumbnailBlock}
             </div>
           )}
         </div>
@@ -331,7 +422,11 @@ export const ResultCard: React.FC<ResultCardProps> = ({
           </p>
         )}
 
-        {videoThumbnailBlock}
+        {reelPlayerBlock && (
+          <div className="mx-auto w-full max-w-[280px]">
+            {reelPlayerBlock}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-5 pt-1">

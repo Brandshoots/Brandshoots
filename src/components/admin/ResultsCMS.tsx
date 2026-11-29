@@ -55,6 +55,7 @@ interface ResultFormState {
   testimonial: string;
   videoUrl: string;
   videoPosterUrl: string;
+  reelVideoUrl: string;
   featured: boolean;
 }
 
@@ -72,6 +73,7 @@ const EMPTY_FORM: ResultFormState = {
   testimonial: '',
   videoUrl: '',
   videoPosterUrl: '',
+  reelVideoUrl: '',
   featured: false,
 };
 
@@ -346,6 +348,7 @@ export const ResultsCMS = () => {
       testimonial: result.testimonial || '',
       videoUrl: result.videoUrl || '',
       videoPosterUrl: result.videoPosterUrl || '',
+      reelVideoUrl: result.reelVideoUrl || '',
       featured: result.featured,
     });
     setFormErrors({});
@@ -458,6 +461,7 @@ export const ResultsCMS = () => {
       testimonial: form.testimonial.replace(/\s+/g, ' ').trim(),
       videoUrl: form.videoUrl.trim() || undefined,
       videoPosterUrl: form.videoPosterUrl.trim() || undefined,
+      reelVideoUrl: form.reelVideoUrl.trim() || undefined,
       featured: form.featured,
       order: existing?.order ?? finiteMaxOrder + 1,
       homepageOrder: existing?.homepageOrder ?? finiteMaxHomepageOrder + 1,
@@ -1202,11 +1206,18 @@ export const ResultsCMS = () => {
                     )}
                   </div>
                   <CloudinaryUploader
+                    label="Reel video (9:16 MP4)"
+                    value={form.reelVideoUrl}
+                    onChange={(url) => updateForm('reelVideoUrl', url)}
+                    accept="video"
+                    helpText="Plays directly inside the Results showcase. Optional if linked to an existing Portfolio client."
+                  />
+                  <CloudinaryUploader
                     label="Video poster"
                     value={form.videoPosterUrl}
                     onChange={(url) => updateForm('videoPosterUrl', url)}
                     accept="image"
-                    helpText="Required when a video URL is published. The public page never scrapes social thumbnails."
+                    helpText="Thumbnail shown before the reel or video is played."
                     requireCloudinary
                   />
                   {formErrors.videoPosterUrl && <p className="text-xs text-red-300" role="alert">{formErrors.videoPosterUrl}</p>}

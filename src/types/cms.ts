@@ -159,6 +159,7 @@ export interface CMSResult {
   testimonial: string;
   videoUrl?: string;
   videoPosterUrl?: string;
+  reelVideoUrl?: string;
   featured: boolean;
   order: number;
   homepageOrder: number;
