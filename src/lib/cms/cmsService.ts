@@ -1160,33 +1160,17 @@ function assertResultCanBeSaved(result: CMSResult): void {
   }
 
   if (result.status !== 'published') return;
-  if (!result.clientLogoUrl.trim()) throw new Error('A client logo is required before publishing.');
-  if (!isDurableMediaUrl(result.clientLogoUrl)) {
+  if (result.clientLogoUrl.trim() && !isDurableMediaUrl(result.clientLogoUrl)) {
     throw new Error('The client logo must use HTTPS or a site-relative path.');
   }
-  if (result.beforeFollowers === null || result.afterFollowers === null) {
-    throw new Error('Before and after follower counts are required before publishing.');
-  }
-  if (result.beforeViews === null || result.afterViews === null) {
-    throw new Error('Before and after view counts are required before publishing.');
-  }
-  if (result.durationMonths === null || result.durationMonths < 1) {
-    throw new Error('A duration of at least one month is required before publishing.');
-  }
-  if (!result.beforeScreenshotUrl.trim() || !result.afterScreenshotUrl.trim()) {
-    throw new Error('Before and after screenshots are required before publishing.');
-  }
-  if (!isDurableMediaUrl(result.beforeScreenshotUrl) || !isDurableMediaUrl(result.afterScreenshotUrl)) {
+  if (result.beforeScreenshotUrl.trim() && !isDurableMediaUrl(result.beforeScreenshotUrl)) {
     throw new Error('Result screenshots must use HTTPS or site-relative paths.');
   }
-  if (!result.testimonial.trim()) {
-    throw new Error('An approved one-line client testimonial is required before publishing.');
+  if (result.afterScreenshotUrl.trim() && !isDurableMediaUrl(result.afterScreenshotUrl)) {
+    throw new Error('Result screenshots must use HTTPS or site-relative paths.');
   }
   if (result.videoUrl && !isDurableMediaUrl(result.videoUrl)) {
     throw new Error('The result video URL must use HTTPS.');
-  }
-  if (result.videoUrl && !result.videoPosterUrl?.trim()) {
-    throw new Error('Upload a video poster before publishing a result with video.');
   }
   if (result.videoPosterUrl && !isDurableMediaUrl(result.videoPosterUrl)) {
     throw new Error('The video poster must use HTTPS or a site-relative path.');

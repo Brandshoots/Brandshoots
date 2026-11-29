@@ -122,30 +122,27 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
     >
       <MainNavbar />
 
-      <section aria-labelledby="results-page-title" className="px-5 pb-24 pt-36 sm:px-8 sm:pb-28 sm:pt-40 lg:px-12 lg:pb-36">
+      <section aria-labelledby="results-page-title" className="px-5 pb-28 pt-36 sm:px-8 sm:pb-32 sm:pt-44 lg:px-12 lg:pb-40">
         <div className="mx-auto w-full max-w-[1380px]">
-          <header data-results-page-reveal className="grid min-w-0 gap-8 border-b border-white/20 pb-9 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:items-end">
+          <header data-results-page-reveal className="grid min-w-0 gap-8 border-b border-white/15 pb-12 sm:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:items-end">
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#008CFF]">
-                Published case studies
-              </p>
-              <h1 id="results-page-title" className="mt-4 break-words text-5xl font-black uppercase leading-[0.86] tracking-[-0.06em] sm:text-7xl lg:text-8xl">
-                Work you can <br />measure.
+              <h1 id="results-page-title" className="font-display break-words text-6xl uppercase leading-[0.88] tracking-[0.02em] text-white sm:text-8xl lg:text-[7.5rem]">
+                REAL WORK. <br />REAL RESULTS.
               </h1>
             </div>
-            <p className="max-w-md text-base font-light leading-relaxed text-white/60 lg:justify-self-end">
-              Before-and-after audience and content performance from BrandShoots client engagements.
+            <p className="max-w-md text-base font-light leading-relaxed text-white/65 sm:text-lg lg:justify-self-end">
+              Show how BrandShoots helps businesses grow through creative production and content.
             </p>
           </header>
 
-          <div className="min-w-0 min-h-[640px] pt-10" aria-busy={isLoading || isLoadingMore}>
+          <div className="min-w-0 min-h-[540px] pt-6 sm:pt-10" aria-busy={isLoading || isLoadingMore}>
             {isLoading && (
-              <div data-results-loading role="status" className="grid grid-cols-1 gap-10 lg:grid-cols-2">
-                <div className="h-[580px] border-t border-white/20 pt-5">
-                  <div className="h-14 w-56 animate-pulse bg-white/[0.06]" />
-                  <div className="mt-5 grid grid-cols-2 gap-px border border-white/15 bg-white/15">
-                    <div className="aspect-[4/5] animate-pulse bg-white/[0.04]" />
-                    <div className="aspect-[4/5] animate-pulse bg-white/[0.04]" />
+              <div data-results-loading role="status" className="space-y-16 py-10">
+                <div className="space-y-8 border-t border-white/15 pt-10 first:border-t-0">
+                  <div className="h-12 w-64 animate-pulse bg-white/[0.06]" />
+                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                    <div className="h-44 animate-pulse bg-white/[0.04] lg:col-span-5" />
+                    <div className="h-64 animate-pulse bg-white/[0.04] lg:col-span-7" />
                   </div>
                 </div>
               </div>
@@ -153,7 +150,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
 
             {!isLoading && error && results.length === 0 && (
               <div data-results-error role="alert" className="border-y border-white/15 py-20 text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#008CFF]">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1497F5]">
                   Results could not be loaded
                 </p>
                 <p className="mx-auto mt-3 max-w-md text-sm font-light leading-relaxed text-white/55">
@@ -164,7 +161,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
 
             {!isLoading && !error && results.length === 0 && (
               <div data-results-empty className="border-y border-white/15 py-20 text-center">
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-white/55">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">
                   No published results yet
                 </p>
               </div>
@@ -173,16 +170,18 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
             {!isLoading && results.length > 0 && (
               <>
                 {error && (
-                  <div data-results-error role="alert" className="mb-8 border-l-2 border-[#008CFF] py-2 pl-4 text-sm text-white/60">
+                  <div data-results-error role="alert" className="mb-8 border-l-2 border-[#1497F5] py-2 pl-4 text-sm text-white/60">
                     Live updates are temporarily unavailable. Showing the latest loaded results.
                   </div>
                 )}
 
-                <div data-results-grid className="grid min-w-0 grid-cols-1 items-start gap-x-10 gap-y-16 lg:grid-cols-2 lg:gap-y-20">
-                  {results.map((result) => (
+                <div data-results-grid className="min-w-0">
+                  {results.map((result, index) => (
                     <ResultCard
                       key={result.id}
                       result={result}
+                      layout="editorial"
+                      index={index}
                       onViewCaseStudy={openCaseStudy}
                       onPlayVideo={openResultVideo}
                     />
@@ -190,13 +189,13 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
                 </div>
 
                 {hasMore && (
-                  <div className="mt-16 flex justify-center border-t border-white/20 pt-9">
+                  <div className="mt-8 flex justify-center border-t border-white/15 pt-12">
                     <button
                       type="button"
                       data-results-load-more
                       onClick={loadMore}
                       disabled={isLoadingMore}
-                      className="min-w-[190px] border border-white/35 px-7 py-4 text-xs font-bold uppercase tracking-[0.22em] text-white transition-colors hover:border-[#008CFF] hover:bg-[#008CFF] disabled:cursor-wait disabled:opacity-55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]"
+                      className="min-h-[48px] min-w-[200px] border border-white/30 px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:border-[#1497F5] hover:bg-[#1497F5] disabled:cursor-wait disabled:opacity-55 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1497F5]"
                     >
                       {isLoadingMore ? 'Loading…' : 'Load more'}
                     </button>

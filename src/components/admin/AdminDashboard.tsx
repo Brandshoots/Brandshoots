@@ -5,19 +5,10 @@ import { AdminUserSession } from './AdminAuthGuard';
 import {
   ExternalLink,
   LogOut,
-  Clock,
   User as UserIcon,
-  ChevronDown,
-  ChevronRight,
   Home,
   Film,
   BarChart3,
-  Mail,
-  Sparkles,
-  Briefcase,
-  Megaphone,
-  Users,
-  MessageSquare,
   Menu,
   X,
   Undo2,
@@ -44,7 +35,8 @@ interface AdminDashboardProps {
   user: User | AdminUserSession;
 }
 
-type MainSection = 'home' | 'portfolio' | 'results' | 'about' | 'contact' | 'settings';
+type MainSection = 'home' | 'portfolio' | 'results' | 'about' | 'settings';
+type SettingsSubSection = 'contact' | 'global';
 type HomeSubSection =
   | 'hero'
   | 'hero-reels'
@@ -54,34 +46,22 @@ type HomeSubSection =
   | 'clientele'
   | 'testimonials';
 
+const HOME_TABS: { id: HomeSubSection; label: string }[] = [
+  { id: 'hero', label: 'Hero' },
+  { id: 'hero-reels', label: 'Reels' },
+  { id: 'metrics', label: 'Metrics' },
+  { id: 'whatwedo', label: 'Services' },
+  { id: 'announcements', label: 'Announcements' },
+  { id: 'clientele', label: 'Clients' },
+  { id: 'testimonials', label: 'Testimonials' },
+];
+
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
   // Navigation State
   const [activeMain, setActiveMain] = useState<MainSection>('home');
   const [activeHomeSub, setActiveHomeSub] = useState<HomeSubSection>('hero');
-  const [isHomeDropdownOpen, setIsHomeDropdownOpen] = useState<boolean>(true);
+  const [activeSettingsSub, setActiveSettingsSub] = useState<SettingsSubSection>('global');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
-
-  // Formatted Login Time
-  const [loggedTime, setLoggedTime] = useState<string>('');
-
-  useEffect(() => {
-    try {
-      const savedSession = localStorage.getItem('bs_admin_auth_fallback');
-      if (savedSession) {
-        const parsed = JSON.parse(savedSession);
-        if (parsed.authenticatedAt) {
-          const d = new Date(parsed.authenticatedAt);
-          setLoggedTime(
-            d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          );
-          return;
-        }
-      }
-    } catch {}
-    setLoggedTime(
-      new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    );
-  }, []);
 
   // Undo & Flash Notification State
   const [canUndoState, setCanUndoState] = useState<boolean>(() => canUndo());
@@ -257,9 +237,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             type="button"
             onClick={handleUndoClick}
             disabled={!canUndoState}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-mono transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-mono transition-colors ${
               canUndoState
-                ? 'bg-white/10 hover:bg-white text-white hover:text-black border-white/20 cursor-pointer shadow-md hover:scale-105 active:scale-95'
+                ? 'bg-white/10 hover:bg-white text-white hover:text-black border-white/20 cursor-pointer'
                 : 'bg-white/[0.02] border-white/5 text-white/30 cursor-not-allowed opacity-60'
             }`}
             title={canUndoState ? `Undo: ${lastActionDesc || 'last change'}` : 'No actions to undo'}
@@ -269,18 +249,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             <span>Undo</span>
           </button>
 
-          {/* Logged in Time */}
-          {loggedTime && (
-            <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/10 text-white/60">
-              <Clock className="w-3.5 h-3.5 text-white/70" />
-              <span className="text-[11px]">Logged in at {loggedTime}</span>
-            </div>
-          )}
-
           {/* User Name */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/85">
+          <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-white/80">
             <UserIcon className="w-3.5 h-3.5 text-white/70" />
-            <span className="font-semibold text-xs capitalize truncate max-w-[120px] sm:max-w-none">
+            <span className="font-semibold text-xs capitalize truncate max-w-[120px]">
               {displayName}
             </span>
           </div>
@@ -290,7 +262,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#008CFF]/10 hover:bg-[#008CFF]/20 border border-[#008CFF]/30 text-[#008CFF] hover:text-white transition-all shadow-[0_0_15px_rgba(0,140,255,0.2)]"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/15 bg-white/[0.04] text-white/85 hover:border-[#1497F5] hover:text-white transition-colors"
           >
             <span>Live Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -300,7 +272,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-400 hover:text-red-300 transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-white/10 text-white/60 hover:border-red-500/30 hover:text-red-300 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Logout</span>
@@ -342,160 +314,40 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 custom-scrollbar">
-            {/* 1. HOME PAGE (DROPDOWN) */}
-            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.02]">
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveMain('home');
-                  setIsHomeDropdownOpen(!isHomeDropdownOpen);
-                }}
-                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                  activeMain === 'home'
-                    ? 'bg-[#008CFF]/20 text-white font-bold border border-[#008CFF]/30'
-                    : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <Home className="w-5 h-5 text-white" />
-                  <span className="font-sans text-base font-bold tracking-wide">Home Page</span>
-                </div>
-                {isHomeDropdownOpen ? (
-                  <ChevronDown className="w-4 h-4 text-white/80" />
-                ) : (
-                  <ChevronRight className="w-4 h-4 text-white/80" />
-                )}
-              </button>
-
-              {/* Home Subsections Dropdown */}
-              {isHomeDropdownOpen && (
-                <div className="pl-5 pr-2 py-2 space-y-1 bg-black/25 border-t border-white/5">
-                  {[
-                    { id: 'hero', label: 'Hero Section', icon: Sparkles },
-                    { id: 'hero-reels', label: 'Hero Reels Management', icon: Film },
-                    { id: 'metrics', label: 'Metrics (Data & Scale)', icon: BarChart3 },
-                    { id: 'whatwedo', label: 'What We Do Section', icon: Briefcase },
-                    { id: 'announcements', label: 'Announcements Section', icon: Megaphone },
-                    { id: 'clientele', label: 'Clientele Section', icon: Users },
-                    { id: 'testimonials', label: 'Testimonials Section', icon: MessageSquare },
-                  ].map((item) => {
-                    const IconComponent = item.icon;
-                    const isSubActive = activeMain === 'home' && activeHomeSub === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveMain('home');
-                          setActiveHomeSub(item.id as HomeSubSection);
-                          setIsMobileMenuOpen(false);
-                        }}
-                        className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-sans font-semibold transition-all text-left cursor-pointer ${
-                          isSubActive
-                            ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_15px_rgba(0,140,255,0.4)]'
-                            : 'text-white/75 hover:text-white hover:bg-white/5'
-                        }`}
-                      >
-                        <IconComponent className="w-4 h-4 text-white" />
-                        <span>{item.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* 2. PORTFOLIO */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMain('portfolio');
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                activeMain === 'portfolio'
-                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
-                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-              }`}
-            >
-              <Film className="w-5 h-5 text-white" />
-              <span className="font-sans text-base font-bold tracking-wide">Portfolio</span>
-            </button>
-
-            {/* 3. RESULTS */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMain('results');
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                activeMain === 'results'
-                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
-                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-              }`}
-            >
-              <BarChart3 className="w-5 h-5 text-white" />
-              <span className="font-sans text-base font-bold tracking-wide">Results</span>
-            </button>
-
-            {/* 4. ABOUT PAGE (6 3D REELS) */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMain('about');
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                activeMain === 'about'
-                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
-                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-              }`}
-            >
-              <Compass className="w-5 h-5 text-white" />
-              <span className="font-sans text-base font-bold tracking-wide">About Page (3D Reels)</span>
-            </button>
-
-            {/* 5. CONTACT */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMain('contact');
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                activeMain === 'contact'
-                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
-                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-              }`}
-            >
-              <Mail className="w-5 h-5 text-white" />
-              <span className="font-sans text-base font-bold tracking-wide">Contact</span>
-            </button>
-
-            {/* 5. GLOBAL SETTINGS / FOOTER */}
-            <button
-              type="button"
-              onClick={() => {
-                setActiveMain('settings');
-                setIsMobileMenuOpen(false);
-              }}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-all cursor-pointer ${
-                activeMain === 'settings'
-                  ? 'bg-[#008CFF] text-white font-bold shadow-[0_0_20px_rgba(0,140,255,0.4)]'
-                  : 'text-white/85 hover:bg-white/[0.05] hover:text-white'
-              }`}
-            >
-              <Settings2 className="w-5 h-5 text-white" />
-              <span className="font-sans text-base font-bold tracking-wide">Global Settings / Footer</span>
-            </button>
+          <div className="flex-1 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
+            {[
+              { id: 'home' as const, label: 'Home Page', icon: Home },
+              { id: 'portfolio' as const, label: 'Portfolio', icon: Film },
+              { id: 'results' as const, label: 'Results', icon: BarChart3 },
+              { id: 'about' as const, label: 'About Page', icon: Compass },
+              { id: 'settings' as const, label: 'Contact & Settings', icon: Settings2 },
+            ].map((item) => {
+              const Icon = item.icon;
+              const isActive = activeMain === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    setActiveMain(item.id);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-[#1497F5] text-white font-semibold'
+                      : 'text-white/75 hover:bg-white/[0.05] hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span className="font-sans text-sm font-semibold tracking-wide">{item.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Sidebar Footer Info */}
-          <div className="pt-4 border-t border-white/10 text-xs font-mono text-white/50 flex flex-col gap-1">
-            <span className="text-white font-semibold">BrandShoots Admin</span>
-            <span>Production Management Console</span>
+          <div className="pt-4 border-t border-white/10 text-xs font-mono text-white/45">
+            <span className="text-white/80 font-semibold block">BrandShoots CMS</span>
           </div>
         </aside>
 
@@ -503,33 +355,59 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
         {/* 3. MAIN CONTENT WORKSPACE                                         */}
         {/* ================================================================= */}
         <main className="flex-1 p-6 sm:p-8 md:p-10 flex flex-col w-full max-w-[1700px] mx-auto overflow-y-auto">
-          {/* Breadcrumb / Section Header for other sections */}
-          {!(activeMain === 'home' && (activeHomeSub === 'hero' || activeHomeSub === 'hero-reels' || activeHomeSub === 'metrics' || activeHomeSub === 'whatwedo' || activeHomeSub === 'announcements' || activeHomeSub === 'clientele' || activeHomeSub === 'testimonials')) && (
-            <div className="mb-6">
-              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-white/40 mb-2">
-                <span className="capitalize">{activeMain}</span>
-                {activeMain === 'home' && (
-                  <>
-                    <span>/</span>
-                    <span className="text-white font-semibold capitalize">{activeHomeSub}</span>
-                  </>
-                )}
+          {activeMain === 'home' && (
+            <div className="mb-6 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap gap-2">
+                {HOME_TABS.map((tab) => {
+                  const isSubActive = activeHomeSub === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      onClick={() => setActiveHomeSub(tab.id)}
+                      className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                        isSubActive
+                          ? 'bg-[#1497F5] text-white'
+                          : 'bg-white/[0.04] text-white/65 hover:bg-white/[0.08] hover:text-white'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
-
-              <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-white flex items-center gap-3">
-                {activeMain === 'home' && `Home Page — ${activeHomeSub.toUpperCase()} SECTION`}
-                {activeMain === 'portfolio' && 'Portfolio — Project Reels Showcase'}
-                {activeMain === 'results' && 'Results — Client Case Studies'}
-                {activeMain === 'about' && 'About Page — 6 3D Core Reels & Climax'}
-                {activeMain === 'contact' && 'Contact — Inquiries & Lead Channels'}
-                {activeMain === 'settings' && 'Global Settings — Contact Channels & Footer'}
-              </h1>
             </div>
           )}
 
-          {/* =============================================================== */}
-          {/* 1. HOME: HERO, HERO REELS, METRICS, WHAT WE DO, ANNOUNCEMENTS, CLIENTELE, TESTIMONIALS */}
-          {/* =============================================================== */}
+          {activeMain === 'settings' && (
+            <div className="mb-6 border-b border-white/10 pb-4">
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveSettingsSub('global')}
+                  className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                    activeSettingsSub === 'global'
+                      ? 'bg-[#1497F5] text-white'
+                      : 'bg-white/[0.04] text-white/65 hover:bg-white/[0.08] hover:text-white'
+                  }`}
+                >
+                  Global & Media Settings
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveSettingsSub('contact')}
+                  className={`px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                    activeSettingsSub === 'contact'
+                      ? 'bg-[#1497F5] text-white'
+                      : 'bg-white/[0.04] text-white/65 hover:bg-white/[0.08] hover:text-white'
+                  }`}
+                >
+                  Contact Page
+                </button>
+              </div>
+            </div>
+          )}
+
           {activeMain === 'home' && activeHomeSub === 'hero' ? (
             <HeroSectionCMS />
           ) : activeMain === 'home' && activeHomeSub === 'hero-reels' ? (
@@ -550,40 +428,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             <ResultsCMS />
           ) : activeMain === 'about' ? (
             <AboutPageCMS />
-          ) : activeMain === 'contact' ? (
+          ) : activeSettingsSub === 'contact' ? (
             <ContactCMS />
-          ) : activeMain === 'settings' ? (
-            <GlobalSettingsCMS />
           ) : (
-            /* =============================================================== */
-            /* OTHER SECTIONS: PHASE 1.1 CLEAN STATUS CARD                    */
-            /* =============================================================== */
-            <div className="bg-[#070B12]/95 border border-white/10 rounded-3xl p-8 sm:p-12 shadow-[0_20px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl flex flex-col items-center text-center">
-              <div className="w-16 h-16 rounded-2xl bg-[#008CFF]/10 border border-[#008CFF]/30 flex items-center justify-center p-3 mb-5 shadow-[0_0_30px_rgba(0,140,255,0.2)]">
-                <img
-                  src="/Logo Official.svg"
-                  alt="BrandShoots"
-                  className="w-full h-full object-contain"
-                />
-              </div>
-
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#008CFF]/10 border border-[#008CFF]/30 text-[#008CFF] font-mono text-xs uppercase tracking-wider font-semibold mb-4">
-                <span>CMS Phase 1.1 Active</span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl font-bold font-display uppercase tracking-wider text-white mb-2">
-                Home / {activeHomeSub.toUpperCase()} SECTION
-              </h2>
-
-              <p className="text-sm font-sans font-light text-white/60 max-w-md leading-relaxed mb-6">
-                Section registered in CMS Phase 1.1 architecture. Ready to connect custom fields in Phase 1.2.
-              </p>
-
-              <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 font-mono text-xs text-white/70 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                <span>Ready for Phase 1.2 individual configuration schema</span>
-              </div>
-            </div>
+            <GlobalSettingsCMS />
           )}
         </main>
       </div>

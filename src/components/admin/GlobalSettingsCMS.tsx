@@ -48,6 +48,7 @@ const normalizeSettings = (settings: CMSSiteSettings): CMSSiteSettings => ({
   whatsappPhone: sanitizeWhatsAppNumber(settings.whatsappPhone),
   instagramUrl: settings.instagramUrl.trim(),
   youtubeUrl: settings.youtubeUrl.trim(),
+  cloudinaryCloudName: (settings.cloudinaryCloudName || '').trim(),
 });
 
 const validateSettings = (
@@ -69,6 +70,9 @@ const validateSettings = (
   if (!isSafeHttpsUrl(settings.youtubeUrl)) return 'Enter a valid HTTPS YouTube URL.';
   if (!footerAddress.trim()) return 'Enter the footer studio address.';
   if (!isSafeHttpsUrl(facebookUrl)) return 'Enter a valid HTTPS Facebook URL.';
+  if (settings.cloudinaryCloudName && !/^[a-zA-Z0-9_-]+$/.test(settings.cloudinaryCloudName)) {
+    return 'Cloudinary Cloud Name may only contain letters, numbers, hyphens, and underscores.';
+  }
   return null;
 };
 
@@ -409,6 +413,26 @@ export const GlobalSettingsCMS: React.FC = () => {
           />
           <span className="mt-1.5 block text-[11px] normal-case text-white/40">
             This shared address also appears in the Contact page location section.
+          </span>
+        </label>
+      </div>
+
+      <div className="rounded-3xl border border-white/10 bg-[#070B14]/90 p-6 shadow-2xl backdrop-blur-xl sm:p-8">
+        <div className="mb-6 flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#008CFF]">
+          <Globe2 className="h-4 w-4" />
+          <span>Media Upload (Cloudinary)</span>
+        </div>
+        <label className="block text-xs uppercase tracking-wider text-white/70">
+          <span className="mb-2 block">Cloudinary Cloud Name</span>
+          <input
+            type="text"
+            value={settings.cloudinaryCloudName || ''}
+            onChange={(event) => setSettings({ ...settings, cloudinaryCloudName: event.target.value })}
+            placeholder="e.g. dxyz123abc (from Cloudinary Dashboard)"
+            className="w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 font-mono text-sm text-white placeholder:text-white/25 focus:border-[#008CFF] focus:outline-none"
+          />
+          <span className="mt-1.5 block text-[11px] normal-case text-white/40">
+            Used for direct image and video uploads across the CMS. Find it at the top of your Cloudinary Console.
           </span>
         </label>
       </div>

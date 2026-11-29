@@ -280,8 +280,8 @@ export const INITIAL_RESULTS: CMSResult[] = [
     beforeViews: 12000,
     afterViews: 250000,
     durationMonths: 3,
-    beforeScreenshotUrl: '/results/before-analytics-santhi.svg',
-    afterScreenshotUrl: '/results/after-analytics-santhi.svg',
+    beforeScreenshotUrl: '',
+    afterScreenshotUrl: '',
     testimonial:
       'BrandShoots transformed how our industrial brand shows up online. Within 90 days, our reels went from quiet local posts to 250K+ organic views and a +142% lift in direct dealer and customer inquiries.',
     videoUrl: 'https://www.instagram.com/reel/C7q8santhi/',
@@ -304,8 +304,8 @@ export const INITIAL_RESULTS: CMSResult[] = [
     beforeViews: 8500,
     afterViews: 195000,
     durationMonths: 3,
-    beforeScreenshotUrl: '/results/before-analytics-viswatuff.svg',
-    afterScreenshotUrl: '/results/after-analytics-viswatuff.svg',
+    beforeScreenshotUrl: '',
+    afterScreenshotUrl: '',
     testimonial:
       'Capturing architectural and structural glass requires cinematic precision. BrandShoots elevated our commercial prestige, positioning us as the premier architectural glass processor in South India.',
     videoUrl: 'https://www.instagram.com/reel/C7q8viswatuff/',
@@ -328,8 +328,8 @@ export const INITIAL_RESULTS: CMSResult[] = [
     beforeViews: 24000,
     afterViews: 480000,
     durationMonths: 4,
-    beforeScreenshotUrl: '/results/before-analytics-bagsworld.svg',
-    afterScreenshotUrl: '/results/after-analytics-bagsworld.svg',
+    beforeScreenshotUrl: '',
+    afterScreenshotUrl: '',
     testimonial:
       'Our festive retail collections gained massive viral momentum across Andhra Pradesh. In-store customer footfall surged by over 80% during peak wedding and holiday seasons.',
     videoUrl: 'https://www.instagram.com/reel/C7q8bagsworld/',
@@ -352,8 +352,8 @@ export const INITIAL_RESULTS: CMSResult[] = [
     beforeViews: 15000,
     afterViews: 320000,
     durationMonths: 3,
-    beforeScreenshotUrl: '/results/before-analytics-aabharan.svg',
-    afterScreenshotUrl: '/results/after-analytics-aabharan.svg',
+    beforeScreenshotUrl: '',
+    afterScreenshotUrl: '',
     testimonial:
       'The macro jewelry cinematography illuminating our handcrafted antique and bridal collections was breathtaking. Brides walked in showing the exact reels to book jewelry for their weddings.',
     videoUrl: 'https://www.instagram.com/reel/C7q8aabharan/',

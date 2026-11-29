@@ -5,6 +5,7 @@ const ALLOWED_ORIGINS = new Set([
   'https://brandshoots.in',
   'https://brandshoots-2026.vercel.app',
   'http://localhost:3000',
+  'http://localhost:3001',
   'http://localhost:3002',
   'http://localhost:5173',
 ]);
@@ -72,10 +73,16 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  const cloudName =
+  const requestedCloudName =
+    typeof req.body?.cloudName === 'string' ? req.body.cloudName.trim() : '';
+  const envCloudName =
     process.env.CLOUDINARY_CLOUD_NAME?.trim() ||
     process.env.VITE_CLOUDINARY_CLOUD_NAME?.trim() ||
-    'brandshoots';
+    '';
+  const cloudName =
+    (requestedCloudName && /^[a-zA-Z0-9_-]+$/.test(requestedCloudName) ? requestedCloudName : '') ||
+    (envCloudName && envCloudName !== 'brandshoots' ? envCloudName : '') ||
+    envCloudName;
   const apiKey =
     process.env.CLOUDINARY_API_KEY?.trim() ||
     process.env.VITE_CLOUDINARY_API_KEY?.trim() ||

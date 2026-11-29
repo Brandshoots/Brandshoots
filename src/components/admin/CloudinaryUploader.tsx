@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { firebaseAuth, firebaseStorage } from '../../lib/firebase';
 import { ref as storageRef, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { useCMSContent } from '../../lib/cms/useCMSContent';
 
 const IMAGE_MIME_TYPES = new Set([
   'image/jpeg',
@@ -133,6 +134,7 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
   helpText,
   onUploadingChange,
 }) => {
+  const { settings } = useCMSContent();
   const [mode, setMode] = useState<'device' | 'url'>('device');
   const [manualUrl, setManualUrl] = useState(value || '');
   const [isUploading, setIsUploading] = useState(false);
@@ -174,9 +176,16 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
     }
 
     const idToken = await user.getIdToken();
+    const configuredCloudName = settings?.cloudinaryCloudName?.trim() || '';
     const response = await fetch('/api/cloudinary-sign', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${idToken}` },
+      headers: {
+        Authorization: `Bearer ${idToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(
+        configuredCloudName ? { cloudName: configuredCloudName } : {}
+      ),
     });
     const payload = await response.json().catch(() => null);
 
@@ -301,6 +310,14 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
       setManualUrl(secureUrl);
       setStatusMessage('Upload complete.');
     } catch (uploadError) {
+      const message = uploadError instanceof Error ? uploadError.message : '';
+      if (/invalid cloud_name|upload signing is not configured/i.test(message)) {
+        setError(
+          'Cloudinary Cloud Name is invalid or missing. Enter your real Cloudinary Cloud Name in Contact & Settings → Global Settings, or switch to Paste URL.'
+        );
+        return;
+      }
+
       console.warn('Cloudinary upload unavailable, attempting Firebase Storage fallback:', uploadError);
       try {
         const user = firebaseAuth.currentUser;

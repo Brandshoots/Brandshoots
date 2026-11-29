@@ -5,6 +5,7 @@ import {
   formatDurationMonths,
   formatMetricDelta,
   formatMetricValue,
+  isRealScreenshotUrl,
 } from '../../lib/results/format';
 import { isYouTubeResultVideo, parseResultVideoUrl } from '../../lib/results/video';
 
@@ -28,28 +29,29 @@ interface DetailedMetricProps {
 }
 
 const DetailedMetric: React.FC<DetailedMetricProps> = ({ label, before, after }) => {
+  if (before === null && after === null) return null;
   const delta = formatMetricDelta(before, after);
 
   return (
     <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] gap-4 border-t border-white/15 py-5">
       <div className="min-w-0">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
+        <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/45">
           Before {label}
         </span>
-        <strong className="mt-1 block break-words text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">
+        <strong className="mt-1 block break-words font-display text-4xl leading-none tracking-[0.02em] text-white/75 sm:text-5xl">
           {formatMetricValue(before)}
         </strong>
       </div>
-      <ArrowRight className="mt-8 h-5 w-5 shrink-0 text-[#008CFF]" aria-hidden="true" />
+      <ArrowRight className="mt-7 h-5 w-5 shrink-0 text-[#1497F5]" aria-hidden="true" />
       <div className="min-w-0 text-right">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
+        <span className="text-xs font-medium uppercase tracking-[0.14em] text-white/60">
           After {label}
         </span>
-        <strong className="mt-1 block break-words text-3xl font-black tracking-[-0.04em] text-white sm:text-4xl">
+        <strong className="mt-1 block break-words font-display text-4xl leading-none tracking-[0.02em] text-white sm:text-5xl">
           {formatMetricValue(after)}
         </strong>
         {delta && (
-          <span className="mt-1 block text-xs font-semibold text-[#008CFF]">
+          <span className="mt-1.5 block text-xs font-semibold text-[#1497F5]">
             {delta}
           </span>
         )}
@@ -170,6 +172,19 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
 
   if (!isOpen || !result) return null;
 
+  const hasBeforeShot = isRealScreenshotUrl(result.beforeScreenshotUrl);
+  const hasAfterShot = isRealScreenshotUrl(result.afterScreenshotUrl);
+  const hasAnyScreenshot = hasBeforeShot || hasAfterShot;
+  const hasDuration =
+    result.durationMonths !== null &&
+    Number.isSafeInteger(result.durationMonths) &&
+    result.durationMonths > 0;
+  const hasMetrics =
+    result.beforeFollowers !== null ||
+    result.afterFollowers !== null ||
+    result.beforeViews !== null ||
+    result.afterViews !== null;
+
   return (
     <div
       data-result-modal
@@ -194,15 +209,15 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-white/15 bg-[#08090C]/95 px-5 py-4 backdrop-blur-md sm:px-8">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#008CFF]">
-            Result case study
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">
+            Case Study
           </span>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={handleClose}
             aria-label="Close case study"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]"
+            className="inline-flex min-h-[44px] items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1497F5]"
           >
             Close
             <X className="h-5 w-5" aria-hidden="true" />
@@ -210,84 +225,99 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
         </div>
 
         <div className="px-5 py-8 sm:px-8 sm:py-10 lg:px-12 lg:py-14">
-          <header className="grid min-w-0 gap-7 border-b border-white/15 pb-9 md:grid-cols-[auto_minmax(0,1fr)_auto] md:items-end">
-            <div className="flex h-20 w-28 items-center justify-center border border-white/15 bg-white p-3">
-              <img
-                src={result.clientLogoUrl}
-                alt={`${result.clientName} logo`}
-                className="max-h-full max-w-full object-contain"
-              />
+          <header className="flex flex-col gap-6 border-b border-white/15 pb-9 md:flex-row md:items-end md:justify-between">
+            <div className="flex min-w-0 items-center gap-5">
+              {result.clientLogoUrl?.trim() && (
+                <div className="flex h-16 w-24 shrink-0 items-center justify-center bg-white p-2.5 sm:h-20 sm:w-28">
+                  <img
+                    src={result.clientLogoUrl}
+                    alt={`${result.clientName} logo`}
+                    className="max-h-full max-w-full object-contain"
+                  />
+                </div>
+              )}
+              <div className="min-w-0">
+                <h2
+                  id={titleId}
+                  className="font-display break-words text-4xl uppercase leading-[0.9] tracking-[0.02em] text-white sm:text-6xl"
+                >
+                  {result.clientName}
+                </h2>
+                <p id={descriptionId} className="mt-2 max-w-xl text-sm font-light leading-relaxed text-white/60">
+                  Verified client performance and campaign evidence.
+                </p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <h2
-                id={titleId}
-                className="break-words text-4xl font-black uppercase leading-[0.92] tracking-[-0.05em] text-white sm:text-6xl"
-              >
-                {result.clientName}
-              </h2>
-              <p id={descriptionId} className="mt-4 max-w-2xl text-sm font-light leading-relaxed text-white/60">
-                A detailed before-and-after view of the audience and content performance recorded for this engagement.
-              </p>
-            </div>
-            <div className="border-l border-white/20 pl-5 md:text-right">
-              <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
-                Duration
-              </span>
-              <strong className="mt-1 block text-lg text-white">
-                {formatDurationMonths(result.durationMonths)}
-              </strong>
-            </div>
+            {hasDuration && (
+              <div className="shrink-0 md:text-right">
+                <span className="block text-xs uppercase tracking-[0.16em] text-white/45">
+                  Timeframe
+                </span>
+                <strong className="mt-1 block text-lg font-semibold text-white">
+                  {formatDurationMonths(result.durationMonths)}
+                </strong>
+              </div>
+            )}
           </header>
 
-          <section aria-labelledby={`${titleId}-comparison`} className="pt-10">
-            <div className="flex items-end justify-between gap-4">
-              <h3 id={`${titleId}-comparison`} className="text-2xl font-black uppercase tracking-[-0.03em] sm:text-3xl">
-                Before <span className="text-[#008CFF]">→ After</span>
+          {(hasAnyScreenshot || hasMetrics) && (
+            <section aria-labelledby={`${titleId}-comparison`} className="pt-10">
+              <h3 id={`${titleId}-comparison`} className="font-display text-3xl uppercase tracking-[0.02em] sm:text-4xl">
+                Before <span className="text-[#1497F5]">→</span> After
               </h3>
-              <span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-white/35 sm:block">
-                Recorded performance
-              </span>
-            </div>
 
-            <div className="mt-6 grid min-w-0 grid-cols-1 gap-px overflow-hidden border border-white/15 bg-white/15 sm:grid-cols-2">
-              <figure className="min-w-0 bg-[#08090C]">
-                <div className="aspect-[16/10] bg-black">
-                  <img
-                    src={result.beforeScreenshotUrl}
-                    alt={`${result.clientName} performance before BrandShoots`}
-                    className="h-full w-full object-contain"
-                  />
+              {hasAnyScreenshot && (
+                <div
+                  className={`mt-6 grid min-w-0 grid-cols-1 gap-6 ${
+                    hasBeforeShot && hasAfterShot ? 'sm:grid-cols-2' : ''
+                  }`}
+                >
+                  {hasBeforeShot && (
+                    <figure className="min-w-0">
+                      <div className="aspect-[16/10] bg-black">
+                        <img
+                          src={result.beforeScreenshotUrl}
+                          alt={`${result.clientName} before BrandShoots`}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <figcaption className="mt-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
+                        Before
+                      </figcaption>
+                    </figure>
+                  )}
+                  {hasAfterShot && (
+                    <figure className="min-w-0">
+                      <div className="aspect-[16/10] bg-black">
+                        <img
+                          src={result.afterScreenshotUrl}
+                          alt={`${result.clientName} after BrandShoots`}
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <figcaption className="mt-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#1497F5]">
+                        After
+                      </figcaption>
+                    </figure>
+                  )}
                 </div>
-                <figcaption className="border-t border-white/15 px-5 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-white/55">
-                  Before
-                </figcaption>
-              </figure>
-              <figure className="min-w-0 bg-[#08090C]">
-                <div className="aspect-[16/10] bg-black">
-                  <img
-                    src={result.afterScreenshotUrl}
-                    alt={`${result.clientName} performance after BrandShoots`}
-                    className="h-full w-full object-contain"
-                  />
+              )}
+
+              {hasMetrics && (
+                <div className="mt-8 grid min-w-0 gap-x-10 lg:grid-cols-2">
+                  <DetailedMetric label="followers" before={result.beforeFollowers} after={result.afterFollowers} />
+                  <DetailedMetric label="views" before={result.beforeViews} after={result.afterViews} />
                 </div>
-                <figcaption className="border-t border-white/15 px-5 py-3 text-xs font-semibold uppercase tracking-[0.22em] text-[#008CFF]">
-                  After
-                </figcaption>
-              </figure>
-            </div>
+              )}
+            </section>
+          )}
 
-            <div className="mt-7 grid min-w-0 gap-x-10 lg:grid-cols-2">
-              <DetailedMetric label="followers" before={result.beforeFollowers} after={result.afterFollowers} />
-              <DetailedMetric label="views" before={result.beforeViews} after={result.afterViews} />
-            </div>
-          </section>
-
-          {result.testimonial && (
+          {result.testimonial?.trim() && (
             <blockquote className="mt-12 border-y border-white/15 py-9 sm:py-12">
-              <p className="max-w-4xl text-2xl font-light leading-tight tracking-[-0.025em] text-white sm:text-4xl">
+              <p className="max-w-4xl text-xl font-light leading-relaxed text-white sm:text-3xl">
                 “{result.testimonial}”
               </p>
-              <footer className="mt-5 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#008CFF]">
+              <footer className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#1497F5]">
                 {result.clientName}
               </footer>
             </blockquote>
@@ -295,13 +325,10 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
 
           {video && (
             <section aria-labelledby={`${titleId}-video`} className="mt-12">
-              <div className="flex items-end justify-between gap-4 border-b border-white/15 pb-4">
-                <h3 id={`${titleId}-video`} className="text-2xl font-black uppercase tracking-[-0.03em] sm:text-3xl">
-                  Result film
+              <div className="border-b border-white/15 pb-4">
+                <h3 id={`${titleId}-video`} className="font-display text-3xl uppercase tracking-[0.02em] sm:text-4xl">
+                  Watch Video
                 </h3>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
-                  Original source
-                </span>
               </div>
 
               {isYouTubeResultVideo(video) && !isYouTubeActive && (
@@ -310,8 +337,8 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
                   data-result-video-placeholder
                   data-result-video-type="youtube"
                   onClick={() => setIsYouTubeActive(true)}
-                  aria-label={`Play ${result.clientName} result film`}
-                  className="group relative mt-6 flex aspect-video w-full items-center justify-center overflow-hidden border border-white/15 bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008CFF]"
+                  aria-label={`Play ${result.clientName} video`}
+                  className="group relative mt-6 flex aspect-video w-full items-center justify-center overflow-hidden bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1497F5]"
                 >
                   {result.videoPosterUrl && (
                     <img
@@ -321,14 +348,15 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
                     />
                   )}
                   <span className="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/25" />
-                  <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/60 bg-[#08090C]/80">
-                    <Play className="ml-1 h-6 w-6 fill-current" aria-hidden="true" />
+                  <span className="relative inline-flex min-h-[44px] items-center gap-2.5 bg-black/80 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors group-hover:bg-[#1497F5]">
+                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                    Watch Video
                   </span>
                 </button>
               )}
 
               {isYouTubeResultVideo(video) && isYouTubeActive && (
-                <div className="mt-6 aspect-video overflow-hidden border border-white/15 bg-black">
+                <div className="mt-6 aspect-video overflow-hidden bg-black">
                   <iframe
                     data-result-video-iframe
                     data-result-video-type="youtube"
@@ -349,9 +377,9 @@ export const ResultCaseStudyModal: React.FC<ResultCaseStudyModalProps> = ({
                   rel="noopener noreferrer"
                   data-result-video-placeholder
                   data-result-video-type={video.type}
-                  className="mt-6 inline-flex items-center gap-3 border-b border-[#008CFF] pb-1 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#008CFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]"
+                  className="mt-6 inline-flex min-h-[44px] items-center gap-3 border-b border-[#1497F5] pb-1 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:text-[#1497F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1497F5]"
                 >
-                  View original on Instagram
+                  Watch Video on Instagram
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               )}

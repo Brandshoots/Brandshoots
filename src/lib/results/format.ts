@@ -30,3 +30,18 @@ export function formatMetricDelta(before: number | null, after: number | null): 
 
   return `${absoluteChange} (${difference > 0 ? '+' : '−'}${formattedPercentage}%)`;
 }
+
+const SYNTHETIC_ANALYTICS_SVG_PATTERN = /^\/results\/(?:before|after)-analytics[^/]*\.svg$/i;
+
+export function isRealScreenshotUrl(url?: string | null): boolean {
+  const trimmed = (url ?? '').trim();
+  if (!trimmed) return false;
+  return !SYNTHETIC_ANALYTICS_SVG_PATTERN.test(trimmed);
+}
+
+export function formatDerivedGrowth(before: number | null, after: number | null): string | null {
+  if (before === null || after === null || before <= 0 || after <= before) return null;
+  const pct = Math.round(((after - before) / before) * 100);
+  if (pct <= 0) return null;
+  return `+${wholeNumberFormatter.format(pct)}%`;
+}

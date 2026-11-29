@@ -73,17 +73,14 @@ export const ResultsSection: React.FC = () => {
       className="w-full overflow-hidden bg-[#08090C] px-5 py-20 text-white sm:px-8 sm:py-24 lg:px-12 lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1380px]">
-        <div data-results-reveal className="flex flex-col gap-6 border-b border-white/20 pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div data-results-reveal className="flex flex-col gap-6 border-b border-white/15 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#008CFF]">
-              Measured growth
-            </p>
-            <h2 id="featured-results-title" className="mt-3 text-4xl font-black uppercase leading-[0.92] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
-              Results that <br />show the work.
+            <h2 id="featured-results-title" className="font-display text-5xl uppercase leading-[0.9] tracking-[0.02em] text-white sm:text-7xl lg:text-8xl">
+              Real Work. <br />Real Results.
             </h2>
           </div>
-          <p className="max-w-sm text-sm font-light leading-relaxed text-white/55 sm:text-right">
-            Verified before-and-after snapshots from published BrandShoots engagements.
+          <p className="max-w-sm text-sm font-light leading-relaxed text-white/60 sm:text-right sm:text-base">
+            Show how BrandShoots helps businesses grow through creative production and content.
           </p>
         </div>
 
@@ -95,21 +92,23 @@ export const ResultsSection: React.FC = () => {
           <div data-results-reveal className="min-w-0 pt-10">
             <ResultCard
               result={results[0]}
-              layout="spotlight"
+              layout="editorial"
               onViewCaseStudy={openCaseStudy}
               onPlayVideo={openResultVideo}
             />
           </div>
         ) : (
           <div
-            className={`grid min-w-0 grid-cols-1 gap-x-7 gap-y-10 pt-10 ${
+            className={`grid min-w-0 grid-cols-1 gap-x-10 gap-y-14 pt-10 ${
               results.length === 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'
             }`}
           >
-            {results.slice(0, 3).map((result) => (
+            {results.slice(0, 3).map((result, index) => (
               <div key={result.id} data-results-reveal className="min-w-0">
                 <ResultCard
                   result={result}
+                  layout="card"
+                  index={index}
                   onViewCaseStudy={openCaseStudy}
                   onPlayVideo={openResultVideo}
                 />
@@ -119,10 +118,10 @@ export const ResultsSection: React.FC = () => {
         )}
 
         {!isLoading && results.length > 0 && (
-          <div data-results-reveal className="mt-14 border-t border-white/20 pt-7 text-right">
+          <div data-results-reveal className="mt-14 border-t border-white/15 pt-8 text-right">
             <Link
               to="/results"
-              className="group inline-flex items-center gap-3 border-b border-[#008CFF] pb-1 text-xs font-bold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#008CFF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#008CFF]"
+              className="group inline-flex min-h-[44px] items-center gap-3 border-b border-[#1497F5] pb-1 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:text-[#1497F5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1497F5]"
             >
               View all results
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1 motion-reduce:transform-none motion-reduce:transition-none" aria-hidden="true" />

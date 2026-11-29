@@ -383,7 +383,7 @@ export const ResultsCMS = () => {
     }));
   };
 
-  const validateForm = (targetStatus: 'draft' | 'published') => {
+  const validateForm = () => {
     const nextErrors: Partial<Record<keyof ResultFormState | 'form', string>> = {};
     const beforeFollowers = parseOptionalInteger(form.beforeFollowers, 'Before followers');
     const afterFollowers = parseOptionalInteger(form.afterFollowers, 'After followers');
@@ -407,27 +407,8 @@ export const ResultsCMS = () => {
       }
     }
 
-    if (targetStatus === 'published') {
-      if (!form.clientLogoUrl.trim()) nextErrors.clientLogoUrl = 'A client logo is required before publishing.';
-      if (beforeFollowers.value === null) nextErrors.beforeFollowers = 'Before followers are required before publishing.';
-      if (afterFollowers.value === null) nextErrors.afterFollowers = 'After followers are required before publishing.';
-      if (beforeViews.value === null) nextErrors.beforeViews = 'Before views are required before publishing.';
-      if (afterViews.value === null) nextErrors.afterViews = 'After views are required before publishing.';
-      if (durationMonths.value === null || durationMonths.value <= 0) {
-        nextErrors.durationMonths = 'A published result needs a duration greater than 0 months.';
-      }
-      if (!form.beforeScreenshotUrl.trim()) {
-        nextErrors.beforeScreenshotUrl = 'A verified before screenshot is required before publishing.';
-      }
-      if (!form.afterScreenshotUrl.trim()) {
-        nextErrors.afterScreenshotUrl = 'A verified after screenshot is required before publishing.';
-      }
-      if (!form.testimonial.trim()) {
-        nextErrors.testimonial = 'An approved one-line client testimonial is required before publishing.';
-      }
-      if (cleanVideoUrl && !form.videoPosterUrl.trim()) {
-        nextErrors.videoPosterUrl = 'Upload a poster for the linked video before publishing.';
-      }
+    if (durationMonths.value !== null && durationMonths.value === 0) {
+      nextErrors.durationMonths = 'Duration must be at least 1 month when set.';
     }
 
     setFormErrors(nextErrors);
@@ -447,7 +428,7 @@ export const ResultsCMS = () => {
     const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
     const targetStatus: 'draft' | 'published' =
       submitter?.value === 'published' ? 'published' : 'draft';
-    const metrics = validateForm(targetStatus);
+    const metrics = validateForm();
     if (!metrics || !beginMutation('save')) return;
 
     const previousState = cloneResults(results);
