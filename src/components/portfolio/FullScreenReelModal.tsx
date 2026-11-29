@@ -39,13 +39,16 @@ export const FullScreenReelModal: React.FC<FullScreenReelModalProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
 
-    // Auto play when modal opens
+    // Auto play unmuted when modal opens
     setIsPlaying(true);
+    setIsMuted(false);
     if (videoRef.current) {
+      videoRef.current.muted = false;
+      videoRef.current.defaultMuted = false;
+      videoRef.current.volume = 1;
       videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {
-        // Autoplay policy fallback: mute and play
-        if (videoRef.current) {
+      videoRef.current.play().catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === 'NotAllowedError' && videoRef.current) {
           videoRef.current.muted = true;
           setIsMuted(true);
           videoRef.current.play().catch(() => {});

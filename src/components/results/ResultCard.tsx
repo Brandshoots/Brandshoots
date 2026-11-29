@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ExternalLink, Play } from 'lucide-react';
 import { CMSResult } from '../../types/cms';
 import { CLIENT_PROJECTS } from '../../data/clientsData';
@@ -81,6 +81,55 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   index,
 }) => {
   const [isReelPlaying, setIsReelPlaying] = useState(false);
+  const reelVideoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (!isReelPlaying) return;
+    const videoEl = reelVideoRef.current;
+    if (!videoEl) return;
+
+    // Pause any other unmuted/active videos on the page so audio never overlaps
+    document.querySelectorAll('video').forEach((other) => {
+      if (other !== videoEl && !other.paused) {
+        other.pause();
+      }
+    });
+
+    const playWithAudio = () => {
+      videoEl.muted = false;
+      videoEl.defaultMuted = false;
+      videoEl.volume = 1;
+      const promise = videoEl.play();
+      if (promise !== undefined) {
+        promise.catch((err: unknown) => {
+          if (err instanceof DOMException && err.name === 'NotAllowedError') {
+            videoEl.muted = true;
+            videoEl.play().catch(() => {});
+          }
+        });
+      }
+    };
+
+    playWithAudio();
+    videoEl.addEventListener('canplay', playWithAudio, { once: true });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting && !videoEl.paused) {
+            videoEl.pause();
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(videoEl);
+
+    return () => {
+      observer.disconnect();
+      videoEl.removeEventListener('canplay', playWithAudio);
+    };
+  }, [isReelPlaying]);
   const video = parseResultVideoUrl(result.videoUrl);
   const reelSrc = useMemo(() => resolveReelVideoUrl(result), [result]);
   const hasBeforeShot = isRealScreenshotUrl(result.beforeScreenshotUrl);
@@ -180,6 +229,7 @@ export const ResultCard: React.FC<ResultCardProps> = ({
       <div className="relative aspect-[9/16] w-full overflow-hidden bg-black">
         {isReelPlaying ? (
           <video
+            ref={reelVideoRef}
             src={reelSrc}
             poster={result.videoPosterUrl || undefined}
             controls

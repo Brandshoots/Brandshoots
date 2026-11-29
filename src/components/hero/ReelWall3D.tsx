@@ -86,15 +86,37 @@ const CylinderCard: React.FC<CylinderCardProps> = React.memo(
       video.addEventListener('ended', handleEnded);
 
       const startPlayback = () => {
+        video.muted = isMuted;
+        video.defaultMuted = isMuted;
+        if (!isMuted) {
+          video.removeAttribute('muted');
+          video.volume = 1;
+        }
         const p = video.play();
         if (p !== undefined) {
-          p.catch(() => {
-            // Fallback: browser strictly requires muted autoplay
-            video.muted = true;
-            video.play().catch(() => {});
+          p.catch((err: unknown) => {
+            if (err instanceof DOMException && err.name === 'NotAllowedError') {
+              // Browser autoplay policy blocked unmuted playback; fall back to muted autoplay
+              video.muted = true;
+              video.play().catch(() => {});
+            }
           });
         }
       };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              if (video.paused) startPlayback();
+            } else if (!video.paused) {
+              video.pause();
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      observer.observe(video);
 
       startPlayback();
       video.addEventListener('loadeddata', startPlayback, { once: true });
@@ -103,6 +125,10 @@ const CylinderCard: React.FC<CylinderCardProps> = React.memo(
 
       // Unlock on user interaction if browser policy demands gesture
       const unlock = () => {
+        if (!isMuted) {
+          video.muted = false;
+          video.volume = 1;
+        }
         if (video.paused) {
           video.play().catch(() => {});
         }
@@ -111,6 +137,7 @@ const CylinderCard: React.FC<CylinderCardProps> = React.memo(
       window.addEventListener('touchstart', unlock, { once: true, passive: true });
 
       return () => {
+        observer.disconnect();
         window.removeEventListener('click', unlock);
         window.removeEventListener('touchstart', unlock);
         video.removeEventListener('ended', handleEnded);
