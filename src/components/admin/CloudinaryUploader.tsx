@@ -15,7 +15,7 @@ import {
   HardDrive,
 } from 'lucide-react';
 import { firebaseAuth, firebaseStorage } from '../../lib/firebase';
-import { ref as storageRef, uploadBytesResumable, getDownloadURL } from 'firebase/storage';
+import { ref as storageRef, uploadBytesResumable, getDownloadURL, UploadTask } from 'firebase/storage';
 import { useCMSContent } from '../../lib/cms/useCMSContent';
 
 const IMAGE_MIME_TYPES = new Set([
@@ -145,6 +145,7 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const activeRequestRef = useRef<XMLHttpRequest | null>(null);
+  const activeUploadTaskRef = useRef<UploadTask | null>(null);
   const uploadLockRef = useRef(false);
   const onUploadingChangeRef = useRef(onUploadingChange);
 
@@ -160,6 +161,7 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
     return () => {
       uploadLockRef.current = false;
       activeRequestRef.current?.abort();
+      activeUploadTaskRef.current?.cancel();
       onUploadingChangeRef.current?.(false);
     };
   }, []);
@@ -329,11 +331,30 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
         const storagePath = `brandshoots_media/${kind === 'video' ? 'videos' : 'images'}/${cleanName}`;
         const fileRef = storageRef(firebaseStorage, storagePath);
         const uploadTask = uploadBytesResumable(fileRef, file);
+        activeUploadTaskRef.current = uploadTask;
 
         await new Promise<void>((resolve, reject) => {
+          let settled = false;
+          let hasTransferred = false;
+          const stallTimer = window.setTimeout(() => {
+            if (!settled && !hasTransferred) {
+              settled = true;
+              uploadTask.cancel();
+              reject(
+                new Error(
+                  'Upload stalled (0% — likely blocked by Cloud Storage CORS). Set your Cloudinary Cloud Name in Contact & Settings → Global & Media Settings, or use Enter URL.'
+                )
+              );
+            }
+          }, 8000);
+
           uploadTask.on(
             'state_changed',
             (snapshot) => {
+              if (snapshot.bytesTransferred > 0) {
+                hasTransferred = true;
+                window.clearTimeout(stallTimer);
+              }
               if (snapshot.totalBytes > 0) {
                 const percentage = Math.min(
                   95,
@@ -343,10 +364,23 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
                 setStatusMessage(`Uploading to Cloud Storage (${percentage}%)...`);
               }
             },
-            (fbErr) => reject(fbErr),
-            () => resolve()
+            (fbErr) => {
+              window.clearTimeout(stallTimer);
+              if (!settled) {
+                settled = true;
+                reject(fbErr);
+              }
+            },
+            () => {
+              window.clearTimeout(stallTimer);
+              if (!settled) {
+                settled = true;
+                resolve();
+              }
+            }
           );
         });
+        activeUploadTaskRef.current = null;
 
         const downloadUrl = await getDownloadURL(uploadTask.snapshot.ref);
         setProgress(100);
@@ -354,9 +388,14 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
         setManualUrl(downloadUrl);
         setStatusMessage('Upload complete.');
       } catch (fallbackError) {
+        activeUploadTaskRef.current = null;
         console.error('All upload methods failed:', fallbackError);
+        const fbMessage = fallbackError instanceof Error ? fallbackError.message : '';
+        const primaryMessage = uploadError instanceof Error ? uploadError.message : '';
         setError(
-          uploadError instanceof Error ? uploadError.message : 'The file could not be uploaded.'
+          fbMessage && /stalled|cors|cloudinary/i.test(fbMessage)
+            ? fbMessage
+            : primaryMessage || fbMessage || 'The file could not be uploaded.'
         );
       }
     } finally {
@@ -491,6 +530,21 @@ export const CloudinaryUploader: React.FC<CloudinaryUploaderProps> = ({
                     style={{ width: `${progress}%` }}
                   />
                 </div>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    activeRequestRef.current?.abort();
+                    activeUploadTaskRef.current?.cancel();
+                    activeUploadTaskRef.current = null;
+                    uploadLockRef.current = false;
+                    updateUploading(false);
+                    setError('Upload cancelled.');
+                  }}
+                  className="mt-1 px-3 py-1 rounded-lg border border-white/20 text-[11px] font-mono text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
+                >
+                  Cancel Upload
+                </button>
               </div>
             ) : (
               <>
