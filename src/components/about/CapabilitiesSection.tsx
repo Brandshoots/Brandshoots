@@ -93,7 +93,7 @@ export const CapabilitiesSection: React.FC = () => {
               05 · CAPABILITIES &amp; SERVICES
             </span>
           </div>
-          <h2 className="font-display font-black uppercase text-3xl sm:text-4xl lg:text-5xl tracking-tight text-[#F7F9FF]">
+          <h2 className="font-display font-black uppercase text-3xl sm:text-4xl lg:text-5xl tracking-[0.02em] text-[#F7F9FF]">
             WHAT WE DO BEST.
           </h2>
         </div>
@@ -130,7 +130,7 @@ export const CapabilitiesSection: React.FC = () => {
                     </span>
 
                     <h3
-                      className={`font-display font-black uppercase tracking-tight transition-all duration-300 ${
+                      className={`font-display font-black uppercase tracking-[0.02em] transition-all duration-300 ${
                         isHovered
                           ? 'text-[#F7F9FF] text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl drop-shadow-[0_0_30px_rgba(19,158,242,0.4)]'
                           : 'text-white/70 text-2xl sm:text-4xl md:text-5xl lg:text-6xl'

@@ -76,12 +76,12 @@ export const PackagesTeaser: React.FC = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="packages" className="w-full border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32">
+    <section ref={sectionRef} id="packages" className="w-full border-b border-white/10 bg-[#08090C] py-12 text-white sm:py-16">
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div ref={headingRef} className="mb-12 flex flex-col gap-7 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.24em] font-semibold text-[#008CFF]">MONTHLY PACKAGES</p>
-            <h2 className="mt-4 max-w-2xl text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[-0.025em] text-white">
+            <h2 className="mt-4 max-w-2xl text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[0.02em] text-white">
               Content that builds a brand, every month.
             </h2>
           </div>
@@ -105,7 +105,7 @@ export const PackagesTeaser: React.FC = () => {
               </div>
 
               <div className="mt-7 flex items-end gap-2">
-                <span className="text-3xl sm:text-4xl lg:text-5xl font-sans font-black tracking-tight text-white">{plan.price}</span>
+                <span className="text-3xl sm:text-4xl lg:text-5xl font-sans font-black tracking-[0.02em] text-white">{plan.price}</span>
                 <span className="pb-1 text-sm font-sans font-light text-white/50">/ month</span>
               </div>
               <p className="mt-4 min-h-[48px] text-sm font-sans font-light leading-relaxed text-white/75">{plan.description}</p>

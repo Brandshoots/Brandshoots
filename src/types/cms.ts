@@ -33,6 +33,7 @@ export interface CMSClientLogo {
   name: string;
   logoUrl: string;
   slug?: string;
+  instagramUrl?: string;
   views?: string;
   likes?: string;
   order: number;
@@ -157,6 +158,7 @@ export interface CMSResult {
   beforeScreenshotUrl: string;
   afterScreenshotUrl: string;
   testimonial: string;
+  instagramUrl?: string;
   videoUrl?: string;
   videoPosterUrl?: string;
   reelVideoUrl?: string;

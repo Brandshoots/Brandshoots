@@ -4,6 +4,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight } from 'lucide-react';
 import { useCMSContent } from '../../lib/cms/useCMSContent';
+import { CLIENT_PROJECTS } from '../../data/clientsData';
 import { getOptimizedImageUrl } from '../../utils/mediaAssets';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -14,6 +15,7 @@ interface ClientItem {
   category?: string;
   logo: string;
   slug: string;
+  instagramUrl?: string;
   views?: string;
   likes?: string;
 }
@@ -52,12 +54,18 @@ export const OurClientsSection: React.FC = () => {
         const matchingClient = CLIENTS_LIST.find((item) =>
           item.id === client.id || item.slug === client.slug || item.name.toLowerCase() === client.name.toLowerCase()
         );
+        const matchingProject = CLIENT_PROJECTS.find((proj) =>
+          proj.id === client.id ||
+          proj.slug === client.slug ||
+          proj.name.toLowerCase().trim() === client.name.toLowerCase().trim()
+        );
         return {
           id: client.id,
           name: client.name,
           category: matchingClient?.category,
           logo: client.logoUrl,
           slug: client.slug || client.id,
+          instagramUrl: client.instagramUrl?.trim() || matchingProject?.instagramUrl?.trim() || undefined,
           views: client.views,
           likes: client.likes,
         };
@@ -107,26 +115,52 @@ export const OurClientsSection: React.FC = () => {
 
   if (activeClientsList.length === 0) return null;
 
-  const renderLogo = (client: ClientItem, index: number) => (
-    <button
-      type="button"
-      key={`${client.id}-${index}`}
-      onClick={() => navigate('/portfolio')}
-      className="group mr-5 flex w-[190px] shrink-0 flex-col border-t border-white/20 pt-3 text-left sm:mr-7 sm:w-[230px]"
-    >
-      <div className="flex h-24 items-center bg-white px-4 py-3 sm:h-28">
-        <img src={encodeURI(getOptimizedImageUrl(client.logo))} alt={client.name} width={960} height={640} sizes="230px" loading="lazy" decoding="async" className="max-h-full w-full object-contain filter-none transition-transform duration-300 group-hover:scale-[1.02]" />
-      </div>
-      <span className="mt-3 text-sm font-medium text-white group-hover:text-[#1497F5]">{client.name}</span>
-      <span className="mt-1 text-[10px] tracking-[0.1em] text-white/40 uppercase">{client.category}</span>
-      {(client.views || client.likes) && <span className="mt-2 text-[10px] text-white/35">{client.views && `${client.views} views`}{client.views && client.likes && ' · '}{client.likes && `${client.likes} likes`}</span>}
-    </button>
-  );
+  const renderLogo = (client: ClientItem, index: number) => {
+    const inner = (
+      <>
+        <div className="flex h-24 items-center bg-white px-4 py-3 sm:h-28">
+          <img src={encodeURI(getOptimizedImageUrl(client.logo))} alt={client.name} width={960} height={640} sizes="230px" loading="lazy" decoding="async" className="max-h-full w-full object-contain filter-none transition-transform duration-300 group-hover:scale-[1.02]" />
+        </div>
+        <span className="mt-3 text-sm font-medium text-white group-hover:text-[#1497F5]">{client.name}</span>
+        <span className="mt-1 text-[10px] tracking-[0.1em] text-white/40 uppercase">{client.category}</span>
+        {(client.views || client.likes) && <span className="mt-2 text-[10px] text-white/35">{client.views && `${client.views} views`}{client.views && client.likes && ' · '}{client.likes && `${client.likes} likes`}</span>}
+      </>
+    );
+
+    const cardClassName =
+      'group mr-5 flex w-[190px] shrink-0 flex-col border-t border-white/20 pt-3 text-left sm:mr-7 sm:w-[230px]';
+
+    if (client.instagramUrl) {
+      return (
+        <a
+          key={`${client.id}-${index}`}
+          href={client.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${client.name} on Instagram`}
+          className={cardClassName}
+        >
+          {inner}
+        </a>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        key={`${client.id}-${index}`}
+        onClick={() => navigate('/portfolio')}
+        className={cardClassName}
+      >
+        {inner}
+      </button>
+    );
+  };
 
   return (
-    <section id="clients" className="w-full overflow-hidden border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32">
+    <section id="clients" className="w-full overflow-hidden border-b border-white/10 bg-[#08090C] py-12 text-white sm:py-16">
       <div ref={headerRef} className="mx-auto mb-14 flex w-full max-w-[1380px] flex-col gap-6 border-b border-white/20 px-5 pb-8 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-12">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-black uppercase tracking-[-0.025em] text-white">OUR CLIENTS<span className="text-[#008CFF]">.</span></h2>
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-black uppercase tracking-[0.02em] text-white">OUR CLIENTS<span className="text-[#008CFF]">.</span></h2>
         <button type="button" onClick={() => navigate('/portfolio')} className="inline-flex items-center gap-2 self-start border border-white/35 px-5 py-2.5 font-mono text-xs font-semibold tracking-[0.2em] text-white transition-colors hover:border-[#008CFF] hover:bg-[#008CFF] uppercase sm:self-auto">
           EXPLORE ALL PROJECTS <ArrowUpRight className="h-4 w-4" />
         </button>

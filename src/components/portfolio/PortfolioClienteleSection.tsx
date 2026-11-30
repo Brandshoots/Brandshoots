@@ -133,7 +133,7 @@ export const PortfolioClienteleSection: React.FC = () => {
           <span>OUR CLIENTS</span>
         </div>
 
-        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-[-0.035em] text-white leading-[0.96]">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-black uppercase tracking-[0.02em] text-white leading-[0.96]">
           CLIENTELE
         </h2>
 

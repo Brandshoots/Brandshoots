@@ -37,6 +37,7 @@ export const INITIAL_CLIENTS: Record<string, CMSClientLogo> = ALL_CLIENT_LOGOS.r
 
   acc[client.id] = {
     ...client,
+    ...(proj?.instagramUrl ? { instagramUrl: proj.instagramUrl } : {}),
     views: viewsVal || undefined,
     likes: likesVal || undefined,
     order: index,

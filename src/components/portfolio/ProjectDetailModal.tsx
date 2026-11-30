@@ -191,7 +191,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           {/* MOBILE ONLY: Client Title Above Reel */}
           <div className="w-full lg:hidden text-left mb-2">
             <div className="flex items-start justify-between gap-2">
-              <h2 className="text-2xl font-sans font-black uppercase text-white tracking-tight leading-tight">
+              <h2 className="text-2xl font-sans font-black uppercase text-white tracking-[0.02em] leading-tight">
                 {project.name}
               </h2>
               {socialLink && (
@@ -282,7 +282,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             {/* DESKTOP ONLY: Client Title, Headline & Instagram Link */}
             <div className="hidden lg:block mb-3.5">
               <div className="flex items-center justify-between gap-3">
-                <h2 className="text-2xl xl:text-[28px] font-sans font-black uppercase text-white tracking-tight leading-[1.08]">
+                <h2 className="text-2xl xl:text-[28px] font-sans font-black uppercase text-white tracking-[0.02em] leading-[1.08]">
                   {project.name}
                 </h2>
                 {socialLink && (
@@ -336,7 +336,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                       className="animate-glow-blink-slow bg-[#008CFF]/[0.03] border border-[#008CFF]/20 rounded-xl py-2 px-2 sm:py-2.5 sm:px-2.5 text-center transition-all duration-300 hover:border-[#008CFF]/45 shadow-[0_0_14px_rgba(0,140,255,0.08)]"
                       style={{ animationDelay: `${idx * 0.28}s` }}
                     >
-                      <div className="text-sm sm:text-base lg:text-base font-sans font-medium text-white tracking-tight drop-shadow-[0_0_8px_rgba(0,140,255,0.45)]">
+                      <div className="text-sm sm:text-base lg:text-base font-sans font-medium text-white tracking-[0.02em] drop-shadow-[0_0_8px_rgba(0,140,255,0.45)]">
                         {metric.value}
                       </div>
                       <div className="text-[9px] sm:text-[10px] font-sans font-normal uppercase tracking-wider text-white/50 mt-0.5">

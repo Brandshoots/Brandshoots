@@ -258,7 +258,7 @@ export const ContactFormSection: React.FC = () => {
       <section className="relative w-full pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 px-6 sm:px-10 md:px-14 lg:px-20 border-b border-white/[0.08]">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
-            <h1 className="font-sans font-black uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.02] text-white">
+            <h1 className="font-sans font-black uppercase text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] tracking-[0.02em] leading-[1.02] text-white">
               {heroTitle}<br />
               <span className="text-[#008CFF]">{heroHighlight}</span>
             </h1>
@@ -303,7 +303,7 @@ export const ContactFormSection: React.FC = () => {
               <span className="block text-xs uppercase tracking-[0.2em] font-mono text-[#008CFF] font-semibold mb-2">
                 {siteVisitTag}
               </span>
-              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl md:text-4xl text-white tracking-tight leading-tight">
+              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl md:text-4xl text-white tracking-[0.02em] leading-tight">
                 {siteVisitTitle}
               </h2>
               <p className="mt-3 text-white/70 text-sm sm:text-base leading-relaxed font-light">
@@ -350,7 +350,7 @@ export const ContactFormSection: React.FC = () => {
             {/* LEFT: DIRECT CONTACT DETAILS                               */}
             {/* ========================================================== */}
             <div className="lg:col-span-5 flex flex-col">
-              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-tight mb-8 sm:mb-10">
+              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-[0.02em] mb-8 sm:mb-10">
                 CONTACT
               </h2>
 
@@ -364,7 +364,7 @@ export const ContactFormSection: React.FC = () => {
                     href={`https://wa.me/${whatsappPhone}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-2xl sm:text-3xl font-bold text-white hover:text-[#008CFF] transition-colors tracking-tight inline-block"
+                    className="text-2xl sm:text-3xl font-bold text-white hover:text-[#008CFF] transition-colors tracking-[0.02em] inline-block"
                   >
                     {displayPhone}
                   </a>
@@ -377,7 +377,7 @@ export const ContactFormSection: React.FC = () => {
                   </span>
                   <a
                     href={`mailto:${studioEmail}`}
-                    className="text-xl sm:text-2xl font-bold text-white hover:text-[#008CFF] transition-colors tracking-tight inline-block break-all"
+                    className="text-xl sm:text-2xl font-bold text-white hover:text-[#008CFF] transition-colors tracking-[0.02em] inline-block break-all"
                   >
                     {studioEmail}
                   </a>
@@ -388,7 +388,7 @@ export const ContactFormSection: React.FC = () => {
                   <span className="block text-xs uppercase tracking-wider text-white/50 font-semibold mb-1.5">
                     Location
                   </span>
-                  <p className="text-lg sm:text-xl font-bold text-white/90 tracking-tight leading-snug">
+                  <p className="text-lg sm:text-xl font-bold text-white/90 tracking-[0.02em] leading-snug">
                     {studioCityState}
                   </p>
                 </div>
@@ -399,13 +399,13 @@ export const ContactFormSection: React.FC = () => {
             {/* RIGHT: CONTACT INQUIRY FORM (DARK THEME)                   */}
             {/* ========================================================== */}
             <div className="lg:col-span-7">
-              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-tight mb-8 sm:mb-10">
+              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-[0.02em] mb-8 sm:mb-10">
                 START A CONVERSATION
               </h2>
 
               {formSubmitted ? (
                 <div className="p-8 sm:p-10 rounded-2xl bg-[#080D17] border border-white/10 text-left">
-                  <h3 className="font-sans font-black text-2xl uppercase tracking-tight text-white mb-2">
+                  <h3 className="font-sans font-black text-2xl uppercase tracking-[0.02em] text-white mb-2">
                     THANK YOU.
                   </h3>
                   <p className="text-white/70 text-sm sm:text-base leading-relaxed mb-6">
@@ -586,7 +586,7 @@ export const ContactFormSection: React.FC = () => {
           {/* Header & Controls */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7 sm:mb-8">
             <div className="min-w-0 flex-1">
-              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-tight">
+              <h2 className="font-sans font-black uppercase text-2xl sm:text-3xl text-white tracking-[0.02em]">
                 STUDIO LOCATION
               </h2>
 
@@ -681,7 +681,7 @@ export const ContactFormSection: React.FC = () => {
               </div>
 
               <div className="relative z-10 mt-1">
-                <span className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-[#25D366] transition-colors block">
+                <span className="text-base sm:text-lg font-bold text-white tracking-[0.02em] group-hover:text-[#25D366] transition-colors block">
                   {displayPhone}
                 </span>
               </div>
@@ -721,7 +721,7 @@ export const ContactFormSection: React.FC = () => {
               </div>
 
               <div className="relative z-10 mt-1">
-                <span className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-[#F77737] transition-colors block">
+                <span className="text-base sm:text-lg font-bold text-white tracking-[0.02em] group-hover:text-[#F77737] transition-colors block">
                   {instagramHandle}
                 </span>
               </div>
@@ -761,7 +761,7 @@ export const ContactFormSection: React.FC = () => {
               </div>
 
               <div className="relative z-10 mt-1">
-                <span className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-[#FF3333] transition-colors block">
+                <span className="text-base sm:text-lg font-bold text-white tracking-[0.02em] group-hover:text-[#FF3333] transition-colors block">
                   {youtubeHandle}
                 </span>
               </div>
@@ -801,7 +801,7 @@ export const ContactFormSection: React.FC = () => {
               </div>
 
               <div className="relative z-10 mt-1">
-                <span className="text-base sm:text-lg font-bold text-white tracking-tight group-hover:text-[#3B82F6] transition-colors block">
+                <span className="text-base sm:text-lg font-bold text-white tracking-[0.02em] group-hover:text-[#3B82F6] transition-colors block">
                   {facebookHandle}
                 </span>
               </div>
@@ -827,7 +827,7 @@ export const ContactFormSection: React.FC = () => {
             {/* Modal Header */}
             <div className="flex items-start justify-between pb-4 border-b border-white/10">
               <div>
-                <h3 className="font-sans font-black uppercase text-2xl text-white tracking-tight">
+                <h3 className="font-sans font-black uppercase text-2xl text-white tracking-[0.02em]">
                   BOOK A SITE VISIT
                 </h3>
                 <p className="text-sm text-white/60 mt-1">

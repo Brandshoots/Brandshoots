@@ -373,7 +373,7 @@ export const AnnouncementsCMS: React.FC = () => {
       <div className="bg-[#070B12]/95 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-white">
+            <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-[0.02em] text-white">
               ANNOUNCEMENTS & UPDATES
             </h1>
             <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-white font-mono text-xs font-bold">
@@ -534,7 +534,7 @@ export const AnnouncementsCMS: React.FC = () => {
                 {/* Title, Matter, and URL */}
                 <div className="flex flex-col justify-between flex-1 min-w-0 space-y-2.5">
                   <div>
-                    <h3 className="text-base sm:text-lg font-bold font-sans text-white tracking-tight leading-snug line-clamp-2">
+                    <h3 className="text-base sm:text-lg font-bold font-sans text-white tracking-[0.02em] leading-snug line-clamp-2">
                       {item.title}
                     </h3>
                     <p className="mt-2 text-xs sm:text-sm text-white/70 font-sans leading-relaxed line-clamp-3">

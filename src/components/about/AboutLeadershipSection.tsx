@@ -217,7 +217,7 @@ export const AboutLeadershipSection: React.FC = () => {
             </div>
 
             {/* Founder Name */}
-            <h3 className="font-display font-black uppercase tracking-[-0.035em] text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.88] text-[#F7F9FF] mb-4">
+            <h3 className="font-display font-black uppercase tracking-[0.02em] text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.88] text-[#F7F9FF] mb-4">
               <span className="overflow-hidden block py-0.5">
                 <span ref={nameLine1Ref} className="inline-block">
                   {firstName.toUpperCase()}

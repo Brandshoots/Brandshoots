@@ -792,7 +792,7 @@ export const HeroSectionCMS: React.FC = () => {
                 <div className="relative w-full h-full rounded-[34px] overflow-hidden bg-[#05070A] text-white flex flex-col justify-between p-4 pt-8">
                   {/* Mock Navbar */}
                   <div className="flex items-center justify-between pt-1">
-                    <span className="font-display font-black text-xs tracking-tight text-white">
+                    <span className="font-display font-black text-xs tracking-[0.02em] text-white">
                       BRAND<span className="text-[#008CFF]">SHOOTS</span>
                     </span>
                     <div className="w-6 h-6 rounded-md bg-white/10 flex flex-col items-center justify-center gap-1">
@@ -846,7 +846,7 @@ export const HeroSectionCMS: React.FC = () => {
 
                   {/* Mock BrandShoots Headline (Clean & Unblocked) */}
                   <div className="text-center">
-                    <h2 className="font-display font-black text-xl tracking-tight uppercase leading-none">
+                    <h2 className="font-display font-black text-xl tracking-[0.02em] uppercase leading-none">
                       <span className="text-[#008CFF]">{heroData.brandTitle || 'BRAND'}</span>
                       <span className="text-white ml-1">{heroData.shootsTitle || 'SHOOTS'}</span>
                     </h2>

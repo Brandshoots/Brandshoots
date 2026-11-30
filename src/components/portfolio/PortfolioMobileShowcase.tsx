@@ -176,7 +176,7 @@ const MobileReelCard: React.FC<MobileReelCardProps> = ({
         )}
 
         {/* 2.2 Client Title */}
-        <h2 className="text-2xl sm:text-3xl font-sans font-black tracking-[-0.025em] text-white uppercase leading-[1.05] drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
+        <h2 className="text-2xl sm:text-3xl font-sans font-black tracking-[0.02em] text-white uppercase leading-[1.05] drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]">
           {project.name}
         </h2>
 
@@ -198,7 +198,7 @@ const MobileReelCard: React.FC<MobileReelCardProps> = ({
                 active={metricsActive}
                 delay={idx * 0.08}
                 duration={1.35}
-                className="text-lg sm:text-xl font-sans font-black text-white tracking-tight leading-none"
+                className="text-lg sm:text-xl font-sans font-black text-white tracking-[0.02em] leading-none"
               />
               <span className="mt-1.5 text-[9px] font-mono font-medium uppercase tracking-[0.14em] text-white/55 leading-tight">
                 {metric.label}

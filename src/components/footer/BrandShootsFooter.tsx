@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCMSContent } from '../../lib/cms/useCMSContent';
@@ -101,6 +101,12 @@ export const BrandShootsFooter: React.FC<BrandShootsFooterProps> = () => {
     /\bCollage\b/gi,
     'College'
   );
+  const mapsUrl = safeHttpsUrl(
+    contact?.googleMapsSearchUrl,
+    INITIAL_CONTACT_PAGE.googleMapsSearchUrl
+  );
+  const displayPhone = contact?.displayPhone || INITIAL_CONTACT_PAGE.displayPhone;
+  const telephoneNumber = displayPhone.replace(/[^\d+]/g, '');
   const instagramUrl = safeHttpsUrl(
     settings?.instagramUrl,
     safeHttpsUrl(contact?.instagramUrl, INITIAL_SITE_SETTINGS.instagramUrl)
@@ -220,7 +226,7 @@ export const BrandShootsFooter: React.FC<BrandShootsFooterProps> = () => {
         }}
       />
 
-      <div className="relative mx-auto w-full max-w-[1380px] px-5 pt-16 pb-10 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+      <div className="relative mx-auto w-full max-w-[1380px] px-5 pt-12 pb-8 sm:px-8 sm:pt-14 lg:px-12 lg:pt-16">
         {/* Main Structured Agency Grid */}
         <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-14 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* Brand Identity Column */}
@@ -296,18 +302,37 @@ export const BrandShootsFooter: React.FC<BrandShootsFooterProps> = () => {
                     <ArrowUpRight className="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ))}
+                <a
+                  href={`tel:${telephoneNumber}`}
+                  className="col-span-2 group flex items-center justify-between gap-3 rounded-xl border border-[#008CFF]/25 bg-gradient-to-r from-[#008CFF]/[0.10] via-[#008CFF]/[0.05] to-white/[0.02] px-4 py-3 text-sm font-sans font-medium text-white/90 transition-all duration-200 hover:border-[#008CFF]/60 hover:from-[#008CFF]/[0.18] hover:text-white"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    <Phone className="h-[18px] w-[18px] shrink-0 text-[#008CFF] transition-transform duration-200 group-hover:scale-110" />
+                    <span>{displayPhone}</span>
+                  </span>
+                  <ArrowUpRight className="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
               </div>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-white/[0.02] p-4 sm:p-5">
-              <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50">
-                <MapPin className="h-3.5 w-3.5 text-[#008CFF]" />
-                <span>Studio</span>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open BrandShoots office location in Google Maps"
+              className="group block rounded-xl border border-white/10 bg-white/[0.02] p-4 transition-all duration-200 hover:border-[#008CFF]/50 hover:bg-white/[0.04] sm:p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-white/50 group-hover:text-white/80 transition-colors">
+                  <MapPin className="h-3.5 w-3.5 text-[#008CFF]" />
+                  <span>Office</span>
+                </div>
+                <ArrowUpRight className="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:text-[#008CFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-              <address className="mt-2.5 font-sans text-sm font-normal not-italic leading-relaxed text-white/75 [overflow-wrap:anywhere]">
+              <address className="mt-2.5 font-sans text-sm font-normal not-italic leading-relaxed text-white/75 transition-colors group-hover:text-white [overflow-wrap:anywhere]">
                 {fullAddress}
               </address>
-            </div>
+            </a>
           </div>
         </div>
 
@@ -317,7 +342,21 @@ export const BrandShootsFooter: React.FC<BrandShootsFooterProps> = () => {
           className="flex flex-col gap-3 pt-7 pb-14 sm:flex-row sm:items-center sm:justify-between md:pb-10 lg:pr-44 font-mono text-[11px] tracking-[0.14em] text-white/50 uppercase"
         >
           <span>© {new Date().getFullYear()} BrandShoots. All Rights Reserved.</span>
-          <span className="text-white/40">Commercial Film &amp; Digital Growth Studio</span>
+          <a
+            href="https://www.araneaden.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 text-white/60 transition-colors hover:text-white"
+          >
+            <span>Made by</span>
+            <img
+              src="https://www.araneaden.com/AD%20Transparent%20SVG.svg"
+              alt="Araneaden"
+              className="h-5 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </div>
       </div>
     </footer>

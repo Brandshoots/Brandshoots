@@ -309,7 +309,7 @@ export const TestimonialsCMS: React.FC = () => {
                   {testimonials.length} Reviews Active
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-black font-sans uppercase tracking-tight text-white mt-0.5">
+              <h1 className="text-xl sm:text-2xl font-black font-sans uppercase tracking-[0.02em] text-white mt-0.5">
                 Testimonials Section CMS
               </h1>
             </div>

@@ -890,7 +890,7 @@ export const BrandShootsCore3D: React.FC = () => {
           style={{ zIndex: 40 }}
         >
           <div className="relative w-full px-6 py-5 rounded-2xl bg-[#05070B]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
-            <h3 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight mb-2.5">
+            <h3 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.02em] text-white leading-tight mb-2.5">
               {climaxTitle} <span className="text-[#008CFF]">{climaxHighlight}</span>
             </h3>
 
@@ -922,7 +922,7 @@ export const BrandShootsCore3D: React.FC = () => {
               style={{ zIndex: 50 }}
             >
               <div className="relative w-full px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-[#05070B]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
-                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.02em] text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                   <span>WE CREATE STORIES. </span>
                   <span className="text-[#008CFF]">WE MAKE THEM MOVE.</span>
                 </h2>
@@ -943,7 +943,7 @@ export const BrandShootsCore3D: React.FC = () => {
               style={{ zIndex: 50 }}
             >
               <div className="relative w-full px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-[#05070B]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
-                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.02em] text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                   <span>FROM FIRST FRAME TO </span>
                   <span className="text-[#008CFF]">FINAL CUT.</span>
                 </h2>
@@ -963,7 +963,7 @@ export const BrandShootsCore3D: React.FC = () => {
               style={{ zIndex: 50 }}
             >
               <div className="relative w-full px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-[#05070B]/85 backdrop-blur-xl border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.9)]">
-                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-tight text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                <h2 className="text-lg sm:text-2xl md:text-3xl font-black uppercase tracking-[0.02em] text-white leading-tight mb-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
                   <span>DIFFERENT BRANDS. </span>
                   <span className="text-[#008CFF]">ONE CREATIVE VISION.</span>
                 </h2>

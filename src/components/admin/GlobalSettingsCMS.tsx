@@ -252,7 +252,7 @@ export const GlobalSettingsCMS: React.FC = () => {
             <Globe2 className="h-4 w-4" />
             <span>Site-wide channels</span>
           </div>
-          <h1 className="font-display text-2xl font-black uppercase tracking-tight text-white sm:text-3xl">
+          <h1 className="font-display text-2xl font-black uppercase tracking-[0.02em] text-white sm:text-3xl">
             Global Settings & Footer
           </h1>
           <p className="mt-2 max-w-2xl text-sm font-light leading-relaxed text-white/60">

@@ -109,7 +109,7 @@ class RouteErrorBoundary extends Component<RouteErrorBoundaryProps, RouteErrorBo
       <div className="flex min-h-screen items-center justify-center bg-[#08090C] px-6 text-center text-white">
         <div className="max-w-lg">
           <img src="/Logo Official.svg" alt="BrandShoots" width={1600} height={365} className="mx-auto h-auto w-56" />
-          <h1 className="mt-10 text-3xl font-semibold tracking-[-0.035em]">This page could not be loaded.</h1>
+          <h1 className="mt-10 text-3xl font-semibold tracking-[0.02em]">This page could not be loaded.</h1>
           <p className="mt-4 text-sm leading-7 text-white/60">Check your connection and try loading the page again.</p>
           <button
             type="button"

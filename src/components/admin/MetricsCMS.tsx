@@ -315,7 +315,7 @@ export const MetricsCMS: React.FC = () => {
 
         {/* Headline preview */}
         <div className="grid gap-4 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-sans font-black uppercase leading-[0.95] tracking-tight">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-sans font-black uppercase leading-[0.95] tracking-[0.02em]">
             {metricsData.titlePrefix || 'DATA &'}{' '}
             <span className="text-[#008CFF]">{metricsData.titleHighlight || 'SCALE'}</span>{' '}
             {metricsData.titleSuffix || 'THAT MATTERS.'}

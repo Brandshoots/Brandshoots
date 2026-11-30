@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useCMSContent } from '../../lib/cms/useCMSContent';
@@ -31,14 +30,9 @@ export const TestimonialsSection3D: React.FC = () => {
   const { testimonials: cmsTestimonials } = useCMSContent();
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-  const touchStartX = useRef<number | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [cardsToShow, setCardsToShow] = useState(3);
-  const [isPaused, setIsPaused] = useState(false);
 
   const activeTestimonials = useMemo<TestimonialItem[]>(() => {
-    return cmsTestimonials
+    const mapped: TestimonialItem[] = cmsTestimonials
       .filter((testimonial) => testimonial.visible !== false)
       .map((testimonial, index) => {
         const fallback = DEFAULT_TESTIMONIALS.find((item) =>
@@ -56,43 +50,31 @@ export const TestimonialsSection3D: React.FC = () => {
           buttonUrl: '/portfolio',
         };
       });
+
+    if (mapped.length > 0 && mapped.length < 4) {
+      for (const fallbackItem of DEFAULT_TESTIMONIALS) {
+        if (mapped.length >= 4) break;
+        const alreadyIncluded = mapped.some(
+          (item) =>
+            item.id === fallbackItem.id ||
+            item.client.toLowerCase() === fallbackItem.client.toLowerCase()
+        );
+        if (!alreadyIncluded) {
+          mapped.push(fallbackItem);
+        }
+      }
+    }
+
+    return mapped;
   }, [cmsTestimonials]);
 
-  const updateCardsToShow = useCallback(() => {
-    setCardsToShow(window.innerWidth < 768 ? 1 : window.innerWidth < 1100 ? 2 : 3);
-  }, []);
-
-  useEffect(() => {
-    updateCardsToShow();
-    window.addEventListener('resize', updateCardsToShow);
-    return () => window.removeEventListener('resize', updateCardsToShow);
-  }, [updateCardsToShow]);
-
-  useEffect(() => {
-    setCurrentIndex((index) => index % Math.max(activeTestimonials.length, 1));
-  }, [activeTestimonials.length]);
-
-  const visibleTestimonials = useMemo(() => {
-    return Array.from({ length: Math.min(cardsToShow, activeTestimonials.length) }, (_, offset) =>
-      activeTestimonials[(currentIndex + offset) % activeTestimonials.length]
-    );
-  }, [activeTestimonials, cardsToShow, currentIndex]);
-
-  const goToNext = useCallback(() => {
-    if (activeTestimonials.length < 2) return;
-    setCurrentIndex((index) => (index + 1) % activeTestimonials.length);
-  }, [activeTestimonials.length]);
-
-  const goToPrevious = useCallback(() => {
-    if (activeTestimonials.length < 2) return;
-    setCurrentIndex((index) => (index - 1 + activeTestimonials.length) % activeTestimonials.length);
-  }, [activeTestimonials.length]);
-
-  useEffect(() => {
-    if (isPaused || activeTestimonials.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const timer = window.setInterval(goToNext, 7500);
-    return () => window.clearInterval(timer);
-  }, [activeTestimonials.length, goToNext, isPaused]);
+  const marqueeItems = useMemo(() => {
+    if (activeTestimonials.length === 0) return [];
+    if (activeTestimonials.length <= 2) {
+      return [...activeTestimonials, ...activeTestimonials, ...activeTestimonials, ...activeTestimonials];
+    }
+    return [...activeTestimonials, ...activeTestimonials];
+  }, [activeTestimonials]);
 
   useEffect(() => {
     if (!sectionRef.current || !headerRef.current) return;
@@ -109,87 +91,69 @@ export const TestimonialsSection3D: React.FC = () => {
     return () => context.revert();
   }, []);
 
-  useEffect(() => {
-    if (!cardsRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const context = gsap.context(() => {
-      gsap.fromTo(cardsRef.current!.children, { opacity: 0, y: 20 }, {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.08,
-        ease: 'power2.out',
-      });
-    }, sectionRef);
-    return () => context.revert();
-  }, [currentIndex, cardsToShow]);
-
-  const handleTouchStart = (event: React.TouchEvent) => {
-    touchStartX.current = event.touches[0].clientX;
-    setIsPaused(true);
-  };
-
-  const handleTouchEnd = (event: React.TouchEvent) => {
-    if (touchStartX.current !== null) {
-      const difference = touchStartX.current - event.changedTouches[0].clientX;
-      if (Math.abs(difference) > 40) difference > 0 ? goToNext() : goToPrevious();
-    }
-    touchStartX.current = null;
-    setIsPaused(false);
-  };
-
   if (activeTestimonials.length === 0) return null;
 
   return (
     <section
       id="testimonials"
       ref={sectionRef}
-      className="w-full border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      className="w-full overflow-hidden border-b border-white/10 bg-[#08090C] py-12 text-white sm:py-16"
     >
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div ref={headerRef} className="mb-12 flex items-end justify-between gap-6 border-b border-white/20 pb-8">
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-black uppercase tracking-[-0.025em]">TESTIMONIALS<span className="text-[#008CFF]">.</span></h2>
-          <span className="hidden font-mono text-xs uppercase tracking-[0.24em] font-semibold text-white/50 sm:block">WHAT LEADERS SAY</span>
+        <div ref={headerRef} className="mb-10 flex items-end justify-between gap-6 border-b border-white/20 pb-8">
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-sans font-black uppercase tracking-[0.02em]">
+            TESTIMONIALS<span className="text-[#008CFF]">.</span>
+          </h2>
+          <span className="hidden font-mono text-xs uppercase tracking-[0.24em] font-semibold text-white/50 sm:block">
+            WHAT LEADERS SAY
+          </span>
         </div>
+      </div>
 
-        <div className="relative overflow-hidden" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-          <div ref={cardsRef} className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {visibleTestimonials.map((testimonial, index) => (
-              <article
-                key={`${testimonial.id}-${currentIndex}-${index}`}
-                className={`flex min-h-[310px] flex-col justify-between border border-white/15 bg-[#0d1015] p-6 transition-colors duration-300 sm:p-7 ${index === 0 ? 'border-t-2 border-t-[#008CFF]' : ''}`}
-              >
-                <div>
-                  <p className="font-sans font-light text-base sm:text-lg leading-relaxed text-white/85">“{testimonial.quote}”</p>
+      <div
+        className="w-full overflow-hidden"
+        style={{
+          maskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+        }}
+      >
+        <div className="animate-client-marquee py-2">
+          {marqueeItems.map((testimonial, index) => (
+            <article
+              key={`${testimonial.id}-${index}`}
+              className={`mr-5 flex min-h-[300px] w-[290px] shrink-0 flex-col justify-between border border-white/15 bg-[#0d1015] p-6 transition-colors duration-300 hover:border-[#008CFF]/60 sm:w-[310px] sm:p-7 ${
+                index % 4 === 0 ? 'border-t-2 border-t-[#008CFF]' : ''
+              }`}
+            >
+              <div>
+                <p className="font-sans font-light text-base leading-relaxed text-white/85">
+                  “{testimonial.quote}”
+                </p>
+              </div>
+              <div className="mt-8 flex items-center gap-4 border-t border-white/10 pt-5">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-white/[0.06] p-1.5 shadow-inner">
+                  <img
+                    src={testimonial.imageUrl}
+                    alt={testimonial.client}
+                    width={40}
+                    height={40}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
-                <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-5">
-                  <div className="h-12 w-12 shrink-0 rounded-full bg-white/[0.06] border border-white/15 p-1.5 flex items-center justify-center overflow-hidden shadow-inner">
-                    <img src={testimonial.imageUrl} alt={testimonial.client} width={40} height={40} loading="lazy" decoding="async" className="h-full w-full object-contain" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate font-sans text-sm font-bold text-white">{testimonial.author}</p>
-                    <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase">{testimonial.role}</p>
-                    <p className="mt-0.5 truncate font-mono text-xs tracking-wider text-[#008CFF] font-semibold">{testimonial.client}</p>
-                  </div>
+                <div className="min-w-0">
+                  <p className="truncate font-sans text-sm font-bold text-white">{testimonial.author}</p>
+                  <p className="mt-0.5 truncate font-mono text-[10px] tracking-[0.16em] text-white/50 uppercase">
+                    {testimonial.role}
+                  </p>
+                  <p className="mt-0.5 truncate font-mono text-xs font-semibold tracking-wider text-[#008CFF]">
+                    {testimonial.client}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-7 flex items-center justify-between gap-5">
-          <div className="flex items-center gap-2" aria-label="Testimonial pagination">
-            {activeTestimonials.map((testimonial, index) => (
-              <button key={testimonial.id} type="button" aria-label={`Show testimonial ${index + 1}`} onClick={() => setCurrentIndex(index)} className={`h-px transition-all duration-300 ${index === currentIndex ? 'w-10 bg-[#1497F5]' : 'w-5 bg-white/25 hover:bg-white/65'}`} />
-            ))}
-          </div>
-          {activeTestimonials.length > 1 && (
-            <div className="flex items-center gap-2">
-              <button type="button" onClick={goToPrevious} aria-label="Previous testimonial" className="border border-white/30 p-2 text-white transition-colors hover:border-white hover:bg-white hover:text-black"><ChevronLeft className="h-4 w-4" /></button>
-              <button type="button" onClick={goToNext} aria-label="Next testimonial" className="border border-white/30 p-2 text-white transition-colors hover:border-white hover:bg-white hover:text-black"><ChevronRight className="h-4 w-4" /></button>
-            </div>
-          )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

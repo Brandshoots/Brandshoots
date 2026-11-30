@@ -596,7 +596,7 @@ export const PortfolioCMS: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/10">
         <div>
           <div className="flex items-center gap-2.5">
-            <h2 className="text-xl font-sans font-bold text-white tracking-tight">
+            <h2 className="text-xl font-sans font-bold text-white tracking-[0.02em]">
               Portfolio Projects
             </h2>
             <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs border border-cyan-500/20">
@@ -771,7 +771,7 @@ export const PortfolioCMS: React.FC = () => {
 
                     {/* Title & Headline */}
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-sans font-bold text-base text-white tracking-tight leading-snug truncate group-hover:text-cyan-400 transition-colors">
+                      <h3 className="font-sans font-bold text-base text-white tracking-[0.02em] leading-snug truncate group-hover:text-cyan-400 transition-colors">
                         {project.name}
                       </h3>
                       <p className="mt-1 text-xs text-white/60 font-sans line-clamp-2 leading-relaxed">
@@ -854,7 +854,7 @@ export const PortfolioCMS: React.FC = () => {
             {/* Modal Header */}
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
               <div>
-                <h3 className="text-lg font-sans font-bold text-white tracking-tight flex items-center gap-2.5">
+                <h3 className="text-lg font-sans font-bold text-white tracking-[0.02em] flex items-center gap-2.5">
                   <span>{editingProjectId !== null ? 'Edit Portfolio Project' : 'Add New Portfolio Project'}</span>
                   {formName && (
                     <span className="text-xs font-mono font-normal text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded">
@@ -911,7 +911,7 @@ export const PortfolioCMS: React.FC = () => {
 
                   {/* Editorial Text Preview */}
                   <div className="flex-1 min-w-0 text-left">
-                    <h4 className="text-xl sm:text-2xl font-sans font-black text-white uppercase tracking-tight truncate">
+                    <h4 className="text-xl sm:text-2xl font-sans font-black text-white uppercase tracking-[0.02em] truncate">
                       {formName.trim() || 'PROJECT TITLE'}
                     </h4>
                     <p className="mt-1 text-xs sm:text-sm text-white/70 font-sans font-light line-clamp-2">

@@ -69,12 +69,34 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} id="cta" className="w-full border-b border-white/10 bg-[#0a0d12] py-24 text-white sm:py-32 lg:py-40">
+    <section ref={sectionRef} id="cta" className="w-full border-b border-white/10 bg-[#0a0d12] py-12 text-white sm:py-16 lg:py-20">
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div ref={headlineRef} className="max-w-5xl">
-          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-sans font-black uppercase leading-[0.88] tracking-[-0.025em]">
-            <span className="block">LET'S CREATE SOMETHING</span>
-            <span className="mt-2 block text-[#008CFF]">EXTRAORDINARY<span className="text-white">.</span></span>
+          <h2 className="font-sans font-black uppercase text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.94] tracking-[0.02em] text-[#F7F9FF]">
+            <span className="block py-1">
+              <span className="inline-block whitespace-normal md:whitespace-nowrap">
+                LET'S CREATE SOMETHING
+              </span>
+            </span>
+            <div className="relative inline-block mt-2 sm:mt-3">
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] max-w-[600px] h-[180%] pointer-events-none rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at 50% 50%, rgba(0, 140, 255, 0.16) 0%, rgba(0, 140, 255, 0.04) 50%, transparent 72%)',
+                  filter: 'blur(45px)',
+                }}
+              />
+              <span
+                className="relative z-10 inline-block text-[#008CFF]"
+                style={{
+                  textShadow:
+                    '0 0 18px rgba(0, 140, 255, 0.38), 0 0 36px rgba(0, 140, 255, 0.15)',
+                }}
+              >
+                EXTRAORDINARY<span className="text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">.</span>
+              </span>
+            </div>
           </h2>
         </div>
 

@@ -153,7 +153,7 @@ export const ClientProjectView: React.FC = () => {
 
         {/* Project Headline & Client Name */}
         <div className="mb-10 sm:mb-14">
-          <h1 className="font-editorial font-black uppercase text-4xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-tight leading-[0.95] text-white mb-4">
+          <h1 className="font-editorial font-black uppercase text-4xl sm:text-6xl lg:text-7xl xl:text-8xl tracking-[0.02em] leading-[0.95] text-white mb-4">
             {project.name}
           </h1>
           <p className="font-editorial text-lg sm:text-2xl text-[#008CFF] font-bold tracking-wide">

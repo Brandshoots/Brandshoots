@@ -499,7 +499,7 @@ export const WhatWeDoCMS: React.FC = () => {
                 <div className="flex flex-col justify-between flex-1 space-y-3 pt-2">
                   <div>
                     {/* 2-Line Headline */}
-                    <h3 className="text-xl sm:text-2xl font-display font-black uppercase tracking-tight text-white leading-tight">
+                    <h3 className="text-xl sm:text-2xl font-display font-black uppercase tracking-[0.02em] text-white leading-tight">
                       <div>{service.titleLines?.[0] || 'CAPABILITY'}</div>
                       <div className="text-[#008CFF]">{service.titleLines?.[1] || 'PILLAR'}</div>
                     </h3>
@@ -550,7 +550,7 @@ export const WhatWeDoCMS: React.FC = () => {
               </span>
             </div>
 
-            <h3 className="text-2xl sm:text-3xl font-display font-black uppercase tracking-tight text-white">
+            <h3 className="text-2xl sm:text-3xl font-display font-black uppercase tracking-[0.02em] text-white">
               CREATE. <span className="text-[#008CFF]">SHOOT.</span> GROW.
             </h3>
 

@@ -88,13 +88,13 @@ export const WhatWeDoSection: React.FC = () => {
         {activeMissions.map((mission, index) => {
           const reverse = index % 2 === 1;
           return (
-            <article ref={(element) => (articleRefs.current[index] = element)} key={mission.id} className="grid grid-cols-1 gap-10 border-t border-white/20 py-20 sm:py-28 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-36">
+            <article ref={(element) => (articleRefs.current[index] = element)} key={mission.id} className="grid grid-cols-1 gap-10 border-t border-white/20 py-12 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:py-20">
               <div className={`lg:col-span-5 ${reverse ? 'lg:order-2' : 'lg:order-1'}`}>
                 <div className="mb-6 flex items-center gap-4 font-mono text-xs tracking-[0.24em] text-white/50 uppercase">
                   <span className="text-[#008CFF] font-bold">{mission.number} / {String(activeMissions.length).padStart(2, '0')}</span>
                   <span>{mission.category}</span>
                 </div>
-                <h2 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase leading-[0.92] tracking-[-0.025em] text-white">
+                <h2 className="text-4xl sm:text-6xl lg:text-7xl font-sans font-black uppercase leading-[0.92] tracking-[0.02em] text-white">
                   {mission.titleLines.map((line) => <span key={line} className="block">{line}</span>)}
                 </h2>
                 <p className="mt-6 max-w-lg font-sans font-light text-base leading-relaxed text-white/75 sm:text-lg">
@@ -108,8 +108,10 @@ export const WhatWeDoSection: React.FC = () => {
               <figure className={`lg:col-span-7 ${reverse ? 'lg:order-1' : 'lg:order-2'}`}>
                 <div
                   ref={(element) => (imageRefs.current[index] = element)}
-                  className={`relative mx-auto w-full max-w-[560px] overflow-hidden bg-[#111419] lg:mx-0 ${
-                    mission.aspectRatio === 'cinematic' ? 'aspect-video' : 'aspect-[4/5]'
+                  className={`relative mx-auto w-full overflow-hidden bg-[#111419] lg:mx-auto ${
+                    mission.aspectRatio === 'cinematic'
+                      ? 'aspect-video max-w-[440px]'
+                      : 'aspect-[4/5] max-w-[340px] sm:max-w-[360px]'
                   }`}
                 >
                   {mission.imageUrl ? (

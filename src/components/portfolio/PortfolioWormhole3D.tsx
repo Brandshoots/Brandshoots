@@ -1607,7 +1607,7 @@ export const PortfolioWormhole3D: React.FC = () => {
                   </div>
 
                   {/* Monumental Brand Title */}
-                  <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[54px] 2xl:text-[58px] font-sans font-black tracking-[-0.025em] text-white uppercase leading-[0.98] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+                  <h2 className="text-3xl sm:text-4xl lg:text-[46px] xl:text-[54px] 2xl:text-[58px] font-sans font-black tracking-[0.02em] text-white uppercase leading-[0.98] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
                     {currentProject.name}
                   </h2>
 
@@ -1632,7 +1632,7 @@ export const PortfolioWormhole3D: React.FC = () => {
                             active={!isMobile}
                             delay={idx * 0.08}
                             duration={1.35}
-                            className="text-2xl sm:text-[28px] lg:text-[32px] font-sans font-black text-white tracking-tight leading-none"
+                            className="text-2xl sm:text-[28px] lg:text-[32px] font-sans font-black text-white tracking-[0.02em] leading-none"
                           />
                           <span className="mt-2 text-[10px] font-mono font-medium uppercase tracking-[0.16em] text-white/55 leading-tight">
                             {metric.label}
@@ -1891,7 +1891,7 @@ export const PortfolioWormhole3D: React.FC = () => {
                       </span>
                       <div>
                         <h3
-                          className={`font-sans text-lg sm:text-2xl font-black uppercase tracking-tight transition-colors ${
+                          className={`font-sans text-lg sm:text-2xl font-black uppercase tracking-[0.02em] transition-colors ${
                             isSelected ? 'text-[#008CFF]' : 'text-white group-hover:text-[#008CFF]'
                           }`}
                         >

@@ -335,7 +335,7 @@ export const HeroReelsCMS: React.FC = () => {
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-5 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-white flex items-center gap-2.5">
+            <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-[0.02em] text-white flex items-center gap-2.5">
               <Film className="w-6 h-6 text-[#008CFF]" />
               Hero Reels Management
             </h1>

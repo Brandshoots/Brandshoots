@@ -14,6 +14,7 @@ import {
   ArrowUp,
   ArrowDown,
   AlertCircle,
+  Instagram,
 } from 'lucide-react';
 import { CMSClientLogo } from '../../types/cms';
 import {
@@ -67,6 +68,7 @@ export const ClienteleCMS: React.FC = () => {
   // Form Inputs
   const [formName, setFormName] = useState('');
   const [formLogoUrl, setFormLogoUrl] = useState('');
+  const [formInstagramUrl, setFormInstagramUrl] = useState('');
   const [formViews, setFormViews] = useState('');
   const [formLikes, setFormLikes] = useState('');
   const [formVisible, setFormVisible] = useState(true);
@@ -113,6 +115,7 @@ export const ClienteleCMS: React.FC = () => {
     setEditingClient(client);
     setFormName(client.name || '');
     setFormLogoUrl(client.logoUrl || '');
+    setFormInstagramUrl(client.instagramUrl || '');
     setFormViews(client.views || '');
     setFormLikes(client.likes || '');
     setFormVisible(client.visible !== false);
@@ -125,6 +128,7 @@ export const ClienteleCMS: React.FC = () => {
     setEditingClient(null);
     setFormName('');
     setFormLogoUrl('/clients/optimized/Aabharan Logo.webp');
+    setFormInstagramUrl('');
     setFormViews('');
     setFormLikes('');
     setFormVisible(true);
@@ -163,6 +167,11 @@ export const ClienteleCMS: React.FC = () => {
     }
 
     const previousState = [...clients];
+    const instagramUrl = formInstagramUrl.trim();
+    if (instagramUrl && !/^https?:\/\//i.test(instagramUrl)) {
+      showToast('Instagram URL must start with https://', true);
+      return;
+    }
     const views = formViews.trim();
     const likes = formLikes.trim();
     let updatedList: CMSClientLogo[];
@@ -176,11 +185,17 @@ export const ClienteleCMS: React.FC = () => {
         return;
       }
 
-      const { views: _oldViews, likes: _oldLikes, ...clientWithoutStats } = currentClient;
+      const {
+        views: _oldViews,
+        likes: _oldLikes,
+        instagramUrl: _oldInstagramUrl,
+        ...clientWithoutStats
+      } = currentClient;
       const updatedClient: CMSClientLogo = {
         ...clientWithoutStats,
         name: nameClean,
         logoUrl,
+        ...(instagramUrl ? { instagramUrl } : {}),
         ...(views ? { views } : {}),
         ...(likes ? { likes } : {}),
         visible: formVisible,
@@ -198,6 +213,7 @@ export const ClienteleCMS: React.FC = () => {
         name: nameClean,
         logoUrl,
         slug: cleanSlug,
+        ...(instagramUrl ? { instagramUrl } : {}),
         ...(views ? { views } : {}),
         ...(likes ? { likes } : {}),
         order: clients.length,
@@ -364,7 +380,7 @@ export const ClienteleCMS: React.FC = () => {
       <div className="bg-[#070B12]/95 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl backdrop-blur-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-tight text-white">
+            <h1 className="font-display font-black text-xl sm:text-2xl uppercase tracking-[0.02em] text-white">
               OUR CLIENTS & BRAND PARTNERS
             </h1>
             <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-white font-mono text-xs font-bold">
@@ -512,7 +528,7 @@ export const ClienteleCMS: React.FC = () => {
 
               {/* Client Name Below Tile */}
               <div className="mt-3 text-center">
-                <p className="font-sans font-bold text-xs sm:text-sm text-white tracking-tight truncate" title={client.name}>
+                <p className="font-sans font-bold text-xs sm:text-sm text-white tracking-[0.02em] truncate" title={client.name}>
                   {client.name}
                 </p>
                 <span className="text-[10px] font-mono text-white/40 block mt-0.5 truncate">
@@ -630,7 +646,25 @@ export const ClienteleCMS: React.FC = () => {
                 )}
               </div>
 
-              {/* 3. Client Stats (Views & Likes) */}
+              {/* 3. Instagram Account URL */}
+              <div className="pt-2 border-t border-white/10">
+                <div className="flex items-center justify-between mb-2">
+                  <label className="text-xs font-mono uppercase text-white/70 font-bold flex items-center gap-1.5">
+                    <Instagram className="w-3.5 h-3.5 text-[#008CFF]" />
+                    <span>Instagram Page Link</span>
+                  </label>
+                  <span className="text-[10px] font-mono text-white/40">Opens when logo is clicked</span>
+                </div>
+                <input
+                  type="url"
+                  value={formInstagramUrl}
+                  onChange={(e) => setFormInstagramUrl(e.target.value)}
+                  placeholder="https://www.instagram.com/clienthandle/"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/20 text-white text-xs font-mono placeholder:text-white/30 focus:outline-none focus:border-[#008CFF] transition-colors"
+                />
+              </div>
+
+              {/* 4. Client Stats (Views & Likes) */}
               <div className="pt-2 border-t border-white/10">
                 <div className="flex items-center justify-between mb-2">
                   <label className="text-xs font-mono uppercase text-white/70 font-bold flex items-center gap-1.5">

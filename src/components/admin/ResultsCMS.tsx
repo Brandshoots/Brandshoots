@@ -697,7 +697,7 @@ export const ResultsCMS = () => {
                 <BarChart3 className="h-4 w-4" aria-hidden="true" />
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.2em]">Results CMS</span>
               </div>
-              <h1 id="results-cms-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              <h1 id="results-cms-title" className="text-2xl font-bold tracking-[0.02em] sm:text-3xl">
                 Client results
               </h1>
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/55">
@@ -878,7 +878,7 @@ export const ResultsCMS = () => {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h2 className="truncate text-lg font-bold tracking-tight">{result.clientName}</h2>
+                        <h2 className="truncate text-lg font-bold tracking-[0.02em]">{result.clientName}</h2>
                         <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/45">
                           <span className="inline-flex items-center gap-1.5">
                             <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />

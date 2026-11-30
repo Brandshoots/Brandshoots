@@ -188,22 +188,22 @@ export const MainNavbar: React.FC<MainNavbarProps> = ({ onOpenContact }) => {
       {menuOpen && (
         <div className="fixed inset-0 z-[250] flex flex-col overflow-y-auto bg-[#08090C] px-6 pb-8 pt-28 lg:hidden">
           <nav className="flex flex-col border-t border-white/15" aria-label="Mobile navigation">
-            <Link to="/" onClick={handleHomeClick} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-white">
+            <Link to="/" onClick={handleHomeClick} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-white">
               HOME
             </Link>
-            <Link to="/portfolio" onClick={(event) => handleSameRouteTop(event, isPortfolio)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-white">
+            <Link to="/portfolio" onClick={(event) => handleSameRouteTop(event, isPortfolio)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-white">
               PORTFOLIO
             </Link>
-            <Link to="/results" onClick={(event) => handleSameRouteTop(event, isResults)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-white">
+            <Link to="/results" onClick={(event) => handleSameRouteTop(event, isResults)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-white">
               RESULTS
             </Link>
-            <Link to="/packages" onClick={(event) => handleSameRouteTop(event, isPackages)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-white">
+            <Link to="/packages" onClick={(event) => handleSameRouteTop(event, isPackages)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-white">
               PACKAGES
             </Link>
-            <Link to="/about" onClick={(event) => handleSameRouteTop(event, isAbout)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-white">
+            <Link to="/about" onClick={(event) => handleSameRouteTop(event, isAbout)} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-white">
               ABOUT
             </Link>
-            <Link to="/contact" onClick={handleContactClick} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-tight text-[#008CFF]">
+            <Link to="/contact" onClick={handleContactClick} className="border-b border-white/15 py-5 font-sans text-2xl font-black uppercase tracking-[0.02em] text-[#008CFF]">
               CONTACT
             </Link>
           </nav>

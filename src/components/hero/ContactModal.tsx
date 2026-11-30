@@ -69,7 +69,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           <span className="font-mono text-[11px] tracking-[0.3em] uppercase text-[#008CFF] font-semibold block mb-2">
             Let's Collaborate
           </span>
-          <h2 className="text-2xl sm:text-3xl font-display font-black tracking-tight text-white uppercase">
+          <h2 className="text-2xl sm:text-3xl font-display font-black tracking-[0.02em] text-white uppercase">
             Start A Cinematic Shoot
           </h2>
           <p className="text-white/60 text-xs sm:text-sm mt-1.5 leading-relaxed">

@@ -80,7 +80,7 @@ function PackageCard({ plan, whatsappPhone }: { plan: MonthlyPackage; whatsappPh
       </div>
 
       <div className="mt-8 flex items-end gap-2">
-        <span className="text-[clamp(2.5rem,4.2vw,3.75rem)] font-sans font-black leading-none tracking-tight text-white">
+        <span className="text-[clamp(2.5rem,4.2vw,3.75rem)] font-sans font-black leading-none tracking-[0.02em] text-white">
           {plan.price}
         </span>
         <span className="pb-1 text-base font-sans text-white/60">/ month</span>
@@ -233,7 +233,7 @@ export const PackagesPage: React.FC = () => {
         <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[80vw] -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(0,140,255,0.15),transparent_68%)]" />
         <div ref={introRef} className="relative mx-auto w-full max-w-[1380px]">
           <p className="font-mono text-sm uppercase tracking-[0.24em] font-semibold text-[#008CFF]">MONTHLY PACKAGES</p>
-          <h1 className="mt-5 max-w-5xl text-[clamp(2.8rem,6.5vw,6rem)] font-sans font-black uppercase leading-[0.95] tracking-[-0.025em] text-white">
+          <h1 className="mt-5 max-w-5xl text-[clamp(2.8rem,6.5vw,6rem)] font-sans font-black uppercase leading-[0.95] tracking-[0.02em] text-white">
             Monthly Content Packages
           </h1>
           <h2 className="mt-6 max-w-3xl text-xl sm:text-2xl font-sans font-medium text-[#008CFF] tracking-wide">
@@ -255,7 +255,7 @@ export const PackagesPage: React.FC = () => {
         <div className="mx-auto w-full max-w-[1380px]">
           <div className="mb-12 max-w-2xl">
             <p className="font-mono text-sm uppercase tracking-[0.24em] font-semibold text-[#008CFF]">COMPARE</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[-0.025em] text-white">Choose the right monthly plan.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[0.02em] text-white">Choose the right monthly plan.</h2>
           </div>
 
           <div className="hidden overflow-hidden border border-white/15 md:block">
@@ -310,7 +310,7 @@ export const PackagesPage: React.FC = () => {
         <div className="mx-auto w-full max-w-[1380px]">
           <div className="mb-14 max-w-2xl">
             <p className="font-mono text-sm uppercase tracking-[0.24em] font-semibold text-[#008CFF]">HOW IT WORKS</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[-0.025em] text-white">One team. One monthly rhythm.</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[0.02em] text-white">One team. One monthly rhythm.</h2>
           </div>
           <div className="grid grid-cols-1 gap-x-7 gap-y-10 sm:grid-cols-2 lg:grid-cols-6">
             {PACKAGE_WORKFLOW.map((step, index) => {
@@ -334,7 +334,7 @@ export const PackagesPage: React.FC = () => {
         <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <p className="font-mono text-sm uppercase tracking-[0.24em] font-semibold text-[#008CFF]">ADD-ONS</p>
-            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[-0.025em] text-white">NEED SOMETHING EXTRA?</h2>
+            <h2 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-sans font-black uppercase tracking-[0.02em] text-white">NEED SOMETHING EXTRA?</h2>
             <p className="mt-4 text-lg font-sans leading-relaxed text-white/85">Anything outside your plan is quoted separately.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/contact#site-visit" className="inline-flex min-h-12 items-center gap-2 bg-[#008CFF] px-6 py-3 text-sm font-mono uppercase tracking-[0.18em] font-bold text-white transition-colors hover:bg-white hover:text-[#08090C]">

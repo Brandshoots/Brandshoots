@@ -79,7 +79,7 @@ export const MetricCard: React.FC<MetricCardProps> = ({ metric, index, isTrigger
   return (
     <article ref={cardRef} className={`border-t border-white/25 ${compact ? 'py-5' : 'py-7 sm:py-9'}`}>
       <div className="flex items-baseline gap-1">
-        <span ref={numberRef} className="text-5xl sm:text-6xl lg:text-7xl font-sans font-black leading-none tracking-tight text-white tabular-nums">0</span>
+        <span ref={numberRef} className="text-5xl sm:text-6xl lg:text-7xl font-sans font-black leading-none tracking-[0.02em] text-white tabular-nums">0</span>
         <span className="text-2xl sm:text-3xl font-sans font-black leading-none text-[#008CFF]">{metric.suffix}</span>
       </div>
       <h3 className="mt-4 font-mono text-xs uppercase tracking-[0.2em] font-semibold text-white/90">{metric.label}</h3>
@@ -145,10 +145,10 @@ export const BrandMetricsSection: React.FC<{ className?: string; id?: string }> 
       : BRAND_METRICS;
 
   return (
-    <section id={id} ref={sectionRef} aria-label="PROVEN TRACK RECORD" className={`w-full border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32 ${className}`}>
+    <section id={id} ref={sectionRef} aria-label="PROVEN TRACK RECORD" className={`w-full border-b border-white/10 bg-[#08090C] py-12 text-white sm:py-16 ${className}`}>
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
         <div className="mb-14 grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-black uppercase leading-[0.92] tracking-[-0.025em]">
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-sans font-black uppercase leading-[0.92] tracking-[0.02em]">
             {titlePrefix} <span className="text-[#008CFF]">{titleHighlight}</span> {titleSuffix}
           </h2>
           <p className="max-w-xl font-sans font-light text-sm sm:text-base text-white/75 leading-relaxed lg:justify-self-end">

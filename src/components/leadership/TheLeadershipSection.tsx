@@ -47,7 +47,7 @@ export const TheLeadershipSection: React.FC = () => {
   }, []);
 
   return (
-    <section id="leadership" ref={sectionRef} className="w-full border-b border-white/10 bg-[#08090C] py-24 text-white sm:py-32 lg:py-40">
+    <section id="leadership" ref={sectionRef} className="w-full border-b border-white/10 bg-[#08090C] py-12 text-white sm:py-16 lg:py-20">
       <div className="mx-auto grid w-full max-w-[1380px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20 lg:px-12">
         <figure ref={portraitRef} className="lg:col-span-5">
           <div className="aspect-[4/5] w-full max-w-[520px] overflow-hidden bg-[#111419]">
@@ -65,7 +65,7 @@ export const TheLeadershipSection: React.FC = () => {
         </figure>
 
         <div ref={contentRef} className="flex flex-col justify-center lg:col-span-7 lg:border-l lg:border-white/20 lg:pl-16">
-          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-sans font-black uppercase leading-[0.88] tracking-[-0.025em]">
+          <h2 className="text-5xl sm:text-7xl lg:text-8xl font-sans font-black uppercase leading-[0.88] tracking-[0.02em]">
             <span className="block">{firstName.toUpperCase()}</span>
             <span className="block text-[#008CFF]">{lastName.toUpperCase()}<span className="text-white">.</span></span>
           </h2>

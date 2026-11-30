@@ -415,7 +415,7 @@ export const ContactCMS: React.FC = () => {
             <span>CONTACT & LEAD CHANNELS</span>
           </div>
 
-          <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-tight text-white flex items-center gap-3">
+          <h1 className="font-display font-black text-2xl sm:text-3xl uppercase tracking-[0.02em] text-white flex items-center gap-3">
             <span>CONTACT PAGE & CHANNELS</span>
             {saveSuccess && (
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-mono text-xs font-semibold lowercase animate-in fade-in">
@@ -556,7 +556,7 @@ export const ContactCMS: React.FC = () => {
               <Sparkles className="w-4 h-4" />
               <span>Section 01</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-6">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-6">
               Hero & Opening Statement
             </h2>
 
@@ -631,7 +631,7 @@ export const ContactCMS: React.FC = () => {
               <Phone className="w-4 h-4" />
               <span>Section 02</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-2">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-2">
               Contact-page Channel Fallbacks
             </h2>
             <p className="mb-6 text-xs leading-relaxed text-amber-200/75">
@@ -715,7 +715,7 @@ export const ContactCMS: React.FC = () => {
               <MapPin className="w-4 h-4" />
               <span>Section 03</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-6">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-6">
               Physical Studio Address & Google Maps
             </h2>
 
@@ -803,7 +803,7 @@ export const ContactCMS: React.FC = () => {
               <Compass className="w-4 h-4" />
               <span>Section 04</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-6">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-6">
               On-Location Site Visit (Recce) Card
             </h2>
 
@@ -913,7 +913,7 @@ export const ContactCMS: React.FC = () => {
               <Instagram className="w-4 h-4" />
               <span>Section 05</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-2">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-2">
               Official Social Media Handles & Profiles
             </h2>
             <p className="mb-6 text-xs leading-relaxed text-amber-200/75">
@@ -1027,7 +1027,7 @@ export const ContactCMS: React.FC = () => {
               <Building className="w-4 h-4" />
               <span>Section 06</span>
             </div>
-            <h2 className="font-display font-black text-xl uppercase tracking-tight text-white mb-2">
+            <h2 className="font-display font-black text-xl uppercase tracking-[0.02em] text-white mb-2">
               Inquiry Form Project Types
             </h2>
             <p className="text-xs text-white/60 mb-5">
