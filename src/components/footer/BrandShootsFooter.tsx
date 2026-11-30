@@ -339,9 +339,10 @@ export const BrandShootsFooter: React.FC<BrandShootsFooterProps> = () => {
         {/* Bottom Copyright Bar (with clean clearance for bottom-right floating controls) */}
         <div
           data-footer-block
-          className="flex flex-col gap-3 pt-7 pb-14 sm:flex-row sm:items-center sm:justify-between md:pb-10 lg:pr-44 font-mono text-[11px] tracking-[0.14em] text-white/50 uppercase"
+          className="flex flex-col gap-3 pt-7 pb-14 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 md:pb-10 lg:pr-44 font-mono text-[11px] tracking-[0.14em] text-white/50 uppercase"
         >
           <span>© {new Date().getFullYear()} BrandShoots. All Rights Reserved.</span>
+          <span className="hidden text-white/25 sm:inline" aria-hidden="true">·</span>
           <a
             href="https://www.araneaden.com"
             target="_blank"

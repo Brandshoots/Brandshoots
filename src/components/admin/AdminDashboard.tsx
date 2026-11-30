@@ -26,6 +26,7 @@ import { TestimonialsCMS } from './TestimonialsCMS';
 import { PortfolioCMS } from './PortfolioCMS';
 import { ResultsCMS } from './ResultsCMS';
 import { AboutPageCMS } from './AboutPageCMS';
+import { LeadershipCMS } from './LeadershipCMS';
 import { ContactCMS } from './ContactCMS';
 import { GlobalSettingsCMS } from './GlobalSettingsCMS';
 import { canUndo, getLastActionDescription, undoLastAction } from '../../lib/cms/cmsHistory';
@@ -44,7 +45,8 @@ type HomeSubSection =
   | 'whatwedo'
   | 'announcements'
   | 'clientele'
-  | 'testimonials';
+  | 'testimonials'
+  | 'leadership';
 
 const HOME_TABS: { id: HomeSubSection; label: string }[] = [
   { id: 'hero', label: 'Hero' },
@@ -54,6 +56,7 @@ const HOME_TABS: { id: HomeSubSection; label: string }[] = [
   { id: 'announcements', label: 'Announcements' },
   { id: 'clientele', label: 'Clients' },
   { id: 'testimonials', label: 'Testimonials' },
+  { id: 'leadership', label: 'Founder Note' },
 ];
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
@@ -422,6 +425,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ user }) => {
             <ClienteleCMS />
           ) : activeMain === 'home' && activeHomeSub === 'testimonials' ? (
             <TestimonialsCMS />
+          ) : activeMain === 'home' && activeHomeSub === 'leadership' ? (
+            <LeadershipCMS />
           ) : activeMain === 'portfolio' ? (
             <PortfolioCMS />
           ) : activeMain === 'results' ? (
