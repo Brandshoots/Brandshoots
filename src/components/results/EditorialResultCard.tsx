@@ -104,7 +104,7 @@ export const EditorialResultCard: React.FC<EditorialResultCardProps> = ({ result
               <span className="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/40">
                 Views
               </span>
-              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-tight text-white/70">
+              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-[0.06em] text-white/70">
                 {formatMetricValue(result.beforeViews)}
               </strong>
             </div>
@@ -113,7 +113,7 @@ export const EditorialResultCard: React.FC<EditorialResultCardProps> = ({ result
               <span className="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-white/40">
                 Reach (Followers)
               </span>
-              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-tight text-white/70">
+              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-[0.06em] text-white/70">
                 {formatMetricValue(result.beforeFollowers)}
               </strong>
             </div>
@@ -134,7 +134,7 @@ export const EditorialResultCard: React.FC<EditorialResultCardProps> = ({ result
               <span className="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#008CFF]/80">
                 Views
               </span>
-              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-tight text-[#008CFF] drop-shadow-[0_0_12px_rgba(0,140,255,0.25)]">
+              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-[0.06em] text-[#008CFF] drop-shadow-[0_0_12px_rgba(0,140,255,0.25)]">
                 {formatMetricValue(result.afterViews)}
               </strong>
             </div>
@@ -143,7 +143,7 @@ export const EditorialResultCard: React.FC<EditorialResultCardProps> = ({ result
               <span className="block font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#008CFF]/80">
                 Reach (Followers)
               </span>
-              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-tight text-[#008CFF] drop-shadow-[0_0_12px_rgba(0,140,255,0.25)]">
+              <strong className="mt-1 block font-display text-xl sm:text-2xl lg:text-[1.65rem] font-bold tracking-[0.06em] text-[#008CFF] drop-shadow-[0_0_12px_rgba(0,140,255,0.25)]">
                 {formatMetricValue(result.afterFollowers)}
               </strong>
             </div>

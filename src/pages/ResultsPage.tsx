@@ -155,7 +155,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
               <h1
                 id="results-page-title"
                 data-hero-reveal
-                className="font-display font-black text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.25rem] uppercase leading-[0.9] tracking-[0.02em] text-[#F7F9FF]"
+                className="font-display font-black text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6.25rem] uppercase leading-[0.9] tracking-[0.05em] text-[#F7F9FF]"
               >
                 REAL WORK.{' '}
                 <span className="block mt-1 sm:mt-2 text-[#008CFF] drop-shadow-[0_0_24px_rgba(0,140,255,0.3)]">
@@ -176,7 +176,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
                   <span className="block font-mono text-[10px] tracking-[0.16em] uppercase text-white/40">
                     IMPACT MULTIPLIER
                   </span>
-                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-bold text-white tracking-[0.05em]">
                     10x–30x
                   </span>
                   <span className="text-[11px] text-white/50 font-light">Organic reach surge</span>
@@ -185,7 +185,7 @@ export const ResultsPage: React.FC<ResultsPageProps> = ({ transitionActive = fal
                   <span className="block font-mono text-[10px] tracking-[0.16em] uppercase text-white/40">
                     AUDITED METRICS
                   </span>
-                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-bold text-[#008CFF] tracking-tight">
+                  <span className="mt-1 block font-display text-2xl sm:text-3xl font-bold text-[#008CFF] tracking-[0.05em]">
                     100%
                   </span>
                   <span className="text-[11px] text-white/50 font-light">Live Instagram data</span>
