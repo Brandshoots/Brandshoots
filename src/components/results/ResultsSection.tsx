@@ -46,7 +46,8 @@ export const ResultsSection: React.FC = () => {
 
   const marqueeItems = useMemo(() => {
     if (results.length === 0) return [];
-    if (results.length <= 2) return [...results, ...results, ...results, ...results];
+    if (results.length === 1) return [...results, ...results, ...results, ...results, ...results, ...results];
+    if (results.length <= 3) return [...results, ...results, ...results, ...results];
     return [...results, ...results];
   }, [results]);
 
@@ -84,7 +85,7 @@ export const ResultsSection: React.FC = () => {
             {[0, 1, 2].map((item) => (
               <div
                 key={item}
-                className="h-[270px] w-[300px] shrink-0 animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] sm:w-[340px]"
+                className="h-[270px] w-[280px] shrink-0 animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] sm:w-[350px]"
               />
             ))}
           </div>

@@ -180,7 +180,7 @@ export const FinalCtaSection: React.FC<FinalCtaSectionProps> = ({ onOpenContact 
         </div>
 
         {/* Monolithic Heading with Masked Line Splitting */}
-        <h2 className="font-sans font-black uppercase text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.94] tracking-[0.02em] text-[#F7F9FF] mb-7">
+        <h2 className="font-sans font-black uppercase text-[clamp(1.75rem,8vw,2.5rem)] sm:text-5xl md:text-6xl lg:text-[4.75rem] xl:text-[5.5rem] leading-[0.94] tracking-[0.02em] text-[#F7F9FF] mb-7">
           <span className="block py-1">
             <span ref={line1Ref} className="inline-block will-change-transform whitespace-normal md:whitespace-nowrap">
               LET'S CREATE SOMETHING

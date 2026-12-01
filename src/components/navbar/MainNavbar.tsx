@@ -141,7 +141,7 @@ export const MainNavbar: React.FC<MainNavbarProps> = ({ onOpenContact }) => {
             aria-label="BrandShoots Official Logo"
             className="flex shrink-0 items-center"
           >
-            <img src="/Logo Official.svg" alt="BrandShoots Official Logo" width={1600} height={365} className="h-20 sm:h-22 w-auto" />
+            <img src="/Logo Official.svg" alt="BrandShoots Official Logo" width={1600} height={365} className="h-20 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Primary navigation">

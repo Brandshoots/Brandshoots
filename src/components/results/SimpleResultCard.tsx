@@ -3,10 +3,11 @@ import { ArrowUpRight, Instagram } from 'lucide-react';
 import { CMSResult } from '../../types/cms';
 import { CLIENT_PROJECTS } from '../../data/clientsData';
 import { formatMetricValue } from '../../lib/results/format';
+import { getOptimizedImageUrl } from '../../utils/mediaAssets';
 
 export const resolveInstagramInfo = (
   result: CMSResult
-): { url: string | null; handle: string | null } => {
+): { url: string | null; handle: string | null; logoUrl: string | null } => {
   const directUrl = result.instagramUrl?.trim();
   const normalizedName = result.clientName.toLowerCase().trim();
   const matchedProject = CLIENT_PROJECTS.find(
@@ -19,22 +20,24 @@ export const resolveInstagramInfo = (
     matchedProject?.instagramUrl?.trim() ||
     (result.videoUrl?.includes('instagram.com') ? result.videoUrl.trim() : null);
   const handle = matchedProject?.instagram || null;
-  return { url, handle };
+  const logoUrl = result.clientLogoUrl?.trim() || matchedProject?.logoUrl?.trim() || null;
+  return { url, handle, logoUrl };
 };
 
 export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) => {
-  const { url, handle } = resolveInstagramInfo(result);
+  const { url, handle, logoUrl } = resolveInstagramInfo(result);
+  const resolvedLogoSrc = logoUrl ? encodeURI(getOptimizedImageUrl(logoUrl)) : null;
 
   const content = (
-    <div className="flex h-full w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-white/15 bg-[#0d1015] p-5 transition-all duration-300 group-hover:border-[#008CFF]/70 group-hover:bg-[#10151f] group-hover:shadow-[0_0_28px_rgba(0,140,255,0.15)] sm:w-[350px] sm:p-6">
+    <div className="flex h-full w-[280px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-white/15 bg-[#0d1015] p-4 transition-all duration-300 group-hover:border-[#008CFF]/70 group-hover:bg-[#10151f] group-hover:shadow-[0_0_28px_rgba(0,140,255,0.15)] sm:w-[350px] sm:p-6">
       {/* 1. Client Header: Logo, Name & Instagram Handle */}
-      <div className="flex items-center gap-3.5 sm:gap-4">
-        <div className="flex h-13 w-15 shrink-0 items-center justify-center rounded-xl bg-white p-2 shadow-sm sm:h-14 sm:w-16">
-          {result.clientLogoUrl ? (
+      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-2 shadow-sm sm:h-14 sm:w-16">
+          {resolvedLogoSrc ? (
             <img
-              src={result.clientLogoUrl}
+              src={resolvedLogoSrc}
               alt={result.clientName}
-              className="max-h-full max-w-full object-contain"
+              className="h-full w-full object-contain"
               loading="lazy"
             />
           ) : (
@@ -54,9 +57,9 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
       </div>
 
       {/* 2. Simple A vs B Comparison UI */}
-      <div className="mt-5 grid grid-cols-2 gap-2.5">
+      <div className="mt-5 grid min-w-0 grid-cols-2 gap-2.5">
         {/* A · BEFORE */}
-        <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-3.5 transition-colors group-hover:border-white/15">
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-3.5 transition-colors group-hover:border-white/15">
           <div className="border-b border-white/10 pb-2">
             <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/50">
               A · Before
@@ -64,8 +67,8 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
           </div>
 
           <div className="mt-2.5 space-y-2.5 sm:space-y-3">
-            <div>
-              <span className="block text-[10px] uppercase tracking-wider text-white/40">
+            <div className="min-w-0">
+              <span className="block text-[9px] uppercase tracking-wider text-white/40 sm:text-[10px]">
                 Views
               </span>
               <strong className="mt-0.5 block truncate font-display text-lg tracking-tight text-white/75 sm:text-xl">
@@ -73,8 +76,8 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
               </strong>
             </div>
 
-            <div>
-              <span className="block text-[10px] uppercase tracking-wider text-white/40">
+            <div className="min-w-0">
+              <span className="block text-[9px] uppercase leading-tight tracking-wider text-white/40 sm:text-[10px]">
                 Reach (Followers)
               </span>
               <strong className="mt-0.5 block truncate font-display text-lg tracking-tight text-white/75 sm:text-xl">
@@ -85,7 +88,7 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
         </div>
 
         {/* B · AFTER */}
-        <div className="flex flex-col justify-between rounded-xl border border-[#008CFF]/30 bg-[#008CFF]/[0.08] p-3 sm:p-3.5 transition-colors group-hover:border-[#008CFF]/60 group-hover:bg-[#008CFF]/[0.12] group-hover:shadow-[0_0_16px_rgba(0,140,255,0.12)]">
+        <div className="flex min-w-0 flex-col justify-between rounded-xl border border-[#008CFF]/30 bg-[#008CFF]/[0.08] p-3 sm:p-3.5 transition-colors group-hover:border-[#008CFF]/60 group-hover:bg-[#008CFF]/[0.12] group-hover:shadow-[0_0_16px_rgba(0,140,255,0.12)]">
           <div className="border-b border-[#008CFF]/20 pb-2">
             <span className="inline-block font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#008CFF]">
               B · After
@@ -93,8 +96,8 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
           </div>
 
           <div className="mt-2.5 space-y-2.5 sm:space-y-3">
-            <div>
-              <span className="block text-[10px] uppercase tracking-wider text-[#008CFF]/80">
+            <div className="min-w-0">
+              <span className="block text-[9px] uppercase tracking-wider text-[#008CFF]/80 sm:text-[10px]">
                 Views
               </span>
               <strong className="mt-0.5 block truncate font-display text-lg tracking-tight text-[#008CFF] font-bold sm:text-xl">
@@ -102,8 +105,8 @@ export const SimpleResultCard: React.FC<{ result: CMSResult }> = ({ result }) =>
               </strong>
             </div>
 
-            <div>
-              <span className="block text-[10px] uppercase tracking-wider text-[#008CFF]/80">
+            <div className="min-w-0">
+              <span className="block text-[9px] uppercase leading-tight tracking-wider text-[#008CFF]/80 sm:text-[10px]">
                 Reach (Followers)
               </span>
               <strong className="mt-0.5 block truncate font-display text-lg tracking-tight text-[#008CFF] font-bold sm:text-xl">
